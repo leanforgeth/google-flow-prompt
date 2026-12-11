@@ -1,4 +1,4 @@
 interface:
   display_name: "Google Flow Prompt"
-  short_description: "เขียนพรอมต์ Google Flow (Omni Flash 1.2, Veo 3.1 Lite) พร้อมวาง คุมตัวละคร ฉาก เสียง และความปลอดภัย"
-  default_prompt: "ใช้ $google-flow-prompt เขียนพรอมต์ Google Flow พร้อมวางสำหรับงานนี้ โดยเลือกโมเดลให้เหมาะกับโจทย์ ล็อกตัวละคร ฉาก เสียง บทพูดไทย และตรวจตามนโยบายให้เรียบร้อย"
+  short_description: "Write copy-ready Google Flow prompts (Omni Flash 1.2, Veo 3.1 Lite) with character, scene, audio, and policy checks"
+  default_prompt: "Use $google-flow-prompt to write copy-ready Google Flow prompts for this request, selecting the right model and locking character, scene, audio, spoken dialogue, and safety policy checks."

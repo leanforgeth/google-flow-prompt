@@ -189,10 +189,11 @@ def test_direct_npx_tarball_cli(scratch: Path, expected_files: set[Path]) -> Non
     cli_env = make_isolated_env(home, npm_cache, set_codex_home=True)
 
     # Verify --version, --list, --dry-run
+    expected_version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     ver_out = subprocess.run(
         ["node", str(cli), "--version"], cwd=project, env=cli_env, text=True, capture_output=True, check=True
     )
-    assert ver_out.stdout.strip() == "1.0.0", ver_out.stdout
+    assert ver_out.stdout.strip() == expected_version, ver_out.stdout
 
     list_out = subprocess.run(
         ["node", str(cli), "--list"], cwd=project, env=cli_env, text=True, capture_output=True, check=True

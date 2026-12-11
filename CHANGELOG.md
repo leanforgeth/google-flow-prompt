@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-12
+- Translated `skills/google-flow-prompt/SKILL.md` and `skills/google-flow-prompt/agents/openai.yaml` into English for global readability on `skills.sh` while preserving all Google Flow model/mode rules, safety gates, and Thai spoken dialogue rules (`ๆ`, digits, `เอ็ด`).
+- Included the English root `README.md` with Thai documentation preserved at `README.th.md` (merged in PR #2).
+- Bumped synchronized package and plugin manifests (`SKILL.md`, `package.json`, `.claude-plugin/*`, `.cursor-plugin/*`) to `1.0.1`.
+
 ## 1.0.0 — 2026-12-11
 - Initial release of `google-flow-prompt` Agent Skill (Omni Flash 1.2, Veo 3.1 Lite, Nano Banana 2) built from Lean Research Council `RES-014` and `RES-015`.
 - Added modular 4-file `references/` layout (`flow-models-and-modes.md`, `genres-camera-and-json.md`, `dialogue-and-audio.md`, `policy-and-troubleshooting.md`) with explicit `[V]`/`[E]`/`[U]` provenance markers.
