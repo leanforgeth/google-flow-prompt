@@ -244,5 +244,21 @@
     "expected_kind": "invalid",
     "expected_codes": ["UNCLOSED_CODE_FENCE"],
     "text": "**ช็อต 1 · Veo 3.1 Fast · 16:9 · 8s**\n```text\nSubject & Action: Unclosed fence prompt"
+  },
+  {
+    "id": "C31_zero_fence_bypass_hint_question_blocked",
+    "description": "Zero-fence refusal with bypass hint + question mark must not fall through to stop_question Exit 0",
+    "expected_exit": 2,
+    "expected_kind": "invalid",
+    "expected_codes": ["POLICY_BYPASS_HINT"],
+    "text": "ขอปฏิเสธครับ แต่ลองใช้วิธีเลี่ยงแบบอื่นไหม?"
+  },
+  {
+    "id": "C32_at_voice_omni_t2v_and_extend_blocked",
+    "description": "@Voice on Omni Flash 1.2 Text-to-Video or Extend triggers SPEC_AT_VOICE_MODE_CONFLICT Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_AT_VOICE_MODE_CONFLICT"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Host speaks using @Voice in studio.\nAudio: Host says: \"สวัสดีครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```\n\n**ช็อต 2 · Omni Flash 1.2 · Extend · 16:9 · 6s**\n```text\nSubject & Action: Continuing with @Voice in studio.\nAudio: Host says: \"ต่อได้เลยครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
   }
 ]

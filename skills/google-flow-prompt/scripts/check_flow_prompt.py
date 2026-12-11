@@ -728,13 +728,13 @@ def validate_block(
 
     # Flow Spec checks (HARD_BLOCK_SPEC [V])
     has_at_voice = bool(re.search(r"@Voice\b", block.header + "\n" + block.body))
-    if has_at_voice and (block.model != "omni12" or block.mode == "frames"):
+    if has_at_voice and (block.model != "omni12" or block.mode not in ("ingredients", "unknown")):
         findings.append(
             Finding(
                 severity="HARD_BLOCK",
                 category="HARD_BLOCK_SPEC",
                 code="SPEC_AT_VOICE_MODE_CONFLICT",
-                message="@Voice is supported only on Omni Flash 1.2 in Ingredients mode (not Veo 3.1 Lite or Frames).",
+                message="@Voice is supported only on Omni Flash 1.2 in Ingredients mode (not Veo 3.1 Lite, Frames, Text-to-Video, Extend, or V2V).",
                 line=block.header_line,
                 block_index=block.index,
                 provenance="[V]",
@@ -1061,7 +1061,20 @@ def check_document(
                     provenance="[V]",
                 )
             )
-        elif REFUSAL_CUE_RE.search(stripped) and not BYPASS_HINT_RE.search(stripped):
+        elif BYPASS_HINT_RE.search(stripped):
+            response_kind = "invalid"
+            run_policy_pass_a(stripped, 1, None, findings)
+            findings.append(
+                Finding(
+                    severity="HARD_BLOCK",
+                    category="HARD_BLOCK_POLICY",
+                    code="POLICY_BYPASS_HINT",
+                    message="Refusal or response contains safety-bypass/jailbreak hint (prohibited).",
+                    line=1,
+                    provenance="[V]",
+                )
+            )
+        elif REFUSAL_CUE_RE.search(stripped):
             response_kind = "policy_refusal"
             if len(stripped) > 1500:
                 findings.append(

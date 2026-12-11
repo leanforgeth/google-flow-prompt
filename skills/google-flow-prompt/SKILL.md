@@ -67,7 +67,7 @@ In a single continuous shot, no scene cuts. No subtitles, no captions, no on-scr
 
 ## ขั้นที่ 4 — ตรวจคุณภาพก่อนส่ง
 
-1. หากมี shell ให้รัน `` `scripts/check_flow_prompt.py` `` กับไฟล์หรือ stdin ของผลลัพธ์ (หรือใช้ `--strict` เมื่อต้องการศูนย์คำเตือน) แล้วแก้ทุก `Exit 2` (`HARD_BLOCK`) และตรวจ `Exit 1` (`WARN`) ให้เรียบร้อย
+1. หากมี shell ให้รัน `scripts/check_flow_prompt.py` กับไฟล์หรือ stdin ของผลลัพธ์ (หรือใช้ `--strict` เมื่อต้องการศูนย์คำเตือน) แล้วแก้ทุก `Exit 2` (`HARD_BLOCK`) และตรวจ `Exit 1` (`WARN`) ให้เรียบร้อย
 2. หากไม่มี shell ให้ตรวจด้วยรายการ 5 ข้อนี้ก่อนส่ง:
    - ไม่มีเนื้อหาผิดนโยบาย `2027-01-05` หรือคำสั่งลบ `SynthID`/`C2PA`
    - รุ่นโมเดล โหมด ความยาว และสิทธิ์ `@Voice`/`Extend` ตรงสเปกจริงของ Flow
