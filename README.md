@@ -1,91 +1,93 @@
 # google-flow-prompt
 
-Agent Skill กลางสำหรับเขียนพรอมต์พร้อมวางบน **Google Flow** (รองรับ **Omni Flash 1.2**, **Veo 3.1 Lite** และ **Nano Banana 2**) ครอบคลุมการคุมตัวละคร ฉาก 4 ชั้น มุมกล้อง เสียง 3 ชั้น บทพูดภาษาไทยที่สะอาด และนโยบายความปลอดภัยของ Google
+**Language:** English | [ภาษาไทย](README.th.md)
 
-พัฒนาและผ่านการทวนสอบจาก Lean Research Council (`RES-014` และ `RES-015`) โดยใช้โครงสร้างแพ็กเกจแบบ zero-dependency (Python 3.9+ stdlib และ Node >= 18 built-in)
+Shared Agent Skill for writing copy-ready **Google Flow** prompts (supporting **Omni Flash 1.2**, **Veo 3.1 Lite**, and **Nano Banana 2**), covering character consistency, 4-layer scene construction, camera direction, 3-stem audio, clean Thai spoken dialogue, and Google safety policy gates.
 
-## ติดตั้งผ่าน `npx`
+Researched and verified through Lean Research Council (`RES-014` and `RES-015`) with a zero-dependency package structure (Python 3.9+ stdlib and Node >= 18 built-ins).
 
-รองรับการติดตั้งผ่าน `npx` ทั้ง 2 ช่องทางโดยตรงจาก GitHub:
+## Install via `npx`
 
-### 1. ผ่าน `npx skills` (แนะนำ — ครอบคลุมหลายเอเจนต์)
+Two direct installation methods are supported from GitHub:
+
+### 1. Via `npx skills` (Recommended — Multi-Agent)
 
 ```bash
-# ติดตั้งแบบ global ให้ Codex, Claude Code และ Antigravity
+# Install globally for Codex, Claude Code, and Antigravity
 npx skills add leanforgeth/google-flow-prompt -g -a codex claude-code antigravity -y
 
-# หรือติดตั้งเฉพาะโปรเจกต์ปัจจุบัน
+# Or install for the current project only
 npx skills add leanforgeth/google-flow-prompt -a codex claude-code -y
 ```
 
-### 2. ผ่านตัวติดตั้ง CLI ของแพ็กเกจโดยตรง (`npx github:...`)
+### 2. Via the Package CLI Installer (`npx github:...`)
 
 ```bash
-# ติดตั้งเฉพาะโปรเจกต์ปัจจุบัน (ค่าเริ่มต้น: agents และ claude-code)
+# Install into the current project (default: agents and claude-code)
 npx github:leanforgeth/google-flow-prompt
 
-# ติดตั้งแบบ global ให้หลายเอเจนต์พร้อมกัน
+# Install globally across multiple agents
 npx github:leanforgeth/google-flow-prompt --global --agent codex claude-code antigravity cursor
 
-# ดูรายการไฟล์ในแพ็กเกจ หรือทดสอบแบบไม่แก้ไฟล์จริง
+# List packaged files or preview actions without modifying files
 npx github:leanforgeth/google-flow-prompt --list
 npx github:leanforgeth/google-flow-prompt --global --dry-run
 ```
 
-หมายเหตุสำหรับ Codex แบบ global: หากไม่ได้ตั้งตัวแปร `CODEX_HOME` ตัวติดตั้งจะวางสกิลที่ `~/.agents/skills/google-flow-prompt` ให้ตรงกับ `skills` CLI แต่หากตั้ง `CODEX_HOME` ไว้ จะติดตั้งที่ `$CODEX_HOME/skills/google-flow-prompt`
+Note for global Codex installs: if `CODEX_HOME` is unset, the installer places the skill at `~/.agents/skills/google-flow-prompt` to match the `skills` CLI; if `CODEX_HOME` is set, it installs to `$CODEX_HOME/skills/google-flow-prompt`.
 
-## รองรับหลายแพลตฟอร์ม
+## Multi-Platform Support
 
-- **Claude Code / Cursor:** มี manifest พร้อมใช้งานที่ `.claude-plugin/{plugin,marketplace}.json` และ `.cursor-plugin/plugin.json`
-- **Codex:** มีค่าแนะนำการใช้งานที่ `skills/google-flow-prompt/agents/openai.yaml`
-- **Gemini Skills (`.zip`):** ส่งออกไฟล์ `.zip` ที่สะอาดและได้ค่าแฮชตรงกันทุกครั้งด้วยคำสั่ง:
+- **Claude Code / Cursor:** Plugin manifests at `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `.cursor-plugin/plugin.json`.
+- **Codex:** Agent configuration in `skills/google-flow-prompt/agents/openai.yaml`.
+- **Gemini Skills (`.zip`):** Export a clean, deterministic `.zip` archive with:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/export_gemini_skill.py
 ```
 
-ไฟล์ที่ได้จะอยู่ที่ `dist/google-flow-prompt-gemini-skill.zip` (มีเฉพาะ `SKILL.md` และ `references/*.md` ไม่ติดสคริปต์หรือไฟล์ชั่วคราว)
+The output archive is written to `dist/google-flow-prompt-gemini-skill.zip` (containing only `SKILL.md` and `references/*.md`, with no scripts or temporary files).
 
-## ตัวตรวจพรอมต์อัตโนมัติ (`check_flow_prompt.py`)
+## Automated Prompt Linter (`check_flow_prompt.py`)
 
-ตรวจพรอมต์ได้ทั้งแบบเอกสารหลายช็อตและแบบพรอมต์เดี่ยว (`--raw`) ด้วย Python 3.9+ โดยไม่ต้องติดตั้งไลบรารีเพิ่ม:
+Validate both multi-shot skill documents and raw single prompts (`--raw`) using Python 3.9+ stdlib only:
 
 ```bash
-# ตรวจไฟล์ผลลัพธ์จากสกิล (Exit 0 = PASS, 1 = WARN, 2 = HARD_BLOCK)
+# Validate skill output (Exit 0 = PASS, 1 = WARN, 2 = HARD_BLOCK)
 python3 skills/google-flow-prompt/scripts/check_flow_prompt.py output.md
 
-# โหมดเคร่งครัด (เลื่อน WARN เป็น Exit 2) และส่งออก JSON
+# Strict mode (promotes WARN to Exit 2) with JSON output
 python3 skills/google-flow-prompt/scripts/check_flow_prompt.py output.md --strict --json
 
-# ตรวจพรอมต์เดี่ยวที่คัดลอกมาวางตรง ๆ บน Veo 3.1 Lite
+# Lint a single bare prompt directly for Veo 3.1 Lite
 python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw --model veo31-lite
 ```
 
-## โครงสร้างคลัง
+## Repository Structure
 
 ```text
 .
-├── bin/google-flow-prompt.mjs                 # CLI ติดตั้งผ่าน npx (Node >= 18 built-in)
+├── bin/google-flow-prompt.mjs                 # npx CLI installer (Node >= 18 built-ins)
 ├── skills/google-flow-prompt/
-│   ├── SKILL.md                               # คู่มือหลักของสกิล (< 12,000 bytes)
+│   ├── SKILL.md                               # Core skill instructions (< 12,000 bytes)
 │   ├── LICENSE                                # MIT License
-│   ├── agents/openai.yaml                     # ค่าตั้งต้นสำหรับ Codex
+│   ├── agents/openai.yaml                     # Codex metadata and default prompt
 │   ├── references/
-│   │   ├── flow-models-and-modes.md           # รุ่นโมเดล โหมด สิทธิ์ @Voice และ Extend
-│   │   ├── genres-camera-and-json.md          # ฉาก 4 ชั้น กล้อง และ Compact Format-A JSON
-│   │   ├── dialogue-and-audio.md              # เสียง 3 ชั้น บทพูดไทย งบพยางค์ และป้ายข้อความ
-│   │   └── policy-and-troubleshooting.md      # นโยบาย Google การปรับคำ และแก้คลิปเสียงหาย
-│   └── scripts/check_flow_prompt.py           # ตัวตรวจพรอมต์แบบ Python stdlib ล้วน
+│   │   ├── flow-models-and-modes.md           # Models, modes, @Voice eligibility, and Extend
+│   │   ├── genres-camera-and-json.md          # 4-layer scenes, camera moves, and Compact Format-A JSON
+│   │   ├── dialogue-and-audio.md              # 3-stem audio, Thai dialogue, syllable budgets, and signage
+│   │   └── policy-and-troubleshooting.md      # Google policy gates, sanitization, and silent-clip fixes
+│   └── scripts/check_flow_prompt.py           # Zero-dependency Python stdlib prompt linter
 ├── scripts/
-│   ├── validate_package.py                    # ตรวจโครงสร้างสกิลและ manifest ครบทุกจุด
-│   └── export_gemini_skill.py                 # ส่งออกไฟล์ .zip สำหรับ Gemini Skills
+│   ├── validate_package.py                    # Package, skill, and manifest validator
+│   └── export_gemini_skill.py                 # Deterministic Gemini Skills .zip exporter
 └── tests/
-    ├── fixtures/cases.json                    # ชุดทดสอบตัวตรวจทั้งกรณีผ่าน เตือน และบล็อก
+    ├── fixtures/cases.json                    # Linter test fixtures (pass, warn, and hard-block cases)
     ├── test_google_flow_prompt.py             # Unit tests
-    └── install_smoke.py                       # Smoke test การติดตั้งผ่าน npx แบบแยก HOME
+    └── install_smoke.py                       # Isolated HOME smoke tests for npx installs
 ```
 
-## การตรวจสอบและทดสอบ
+## Validation and Tests
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_package.py
@@ -94,6 +96,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 PYTHONDONTWRITEBYTECODE=1 python3 tests/install_smoke.py
 ```
 
-## สัญญาอนุญาต
+## License
 
-เผยแพร่ภายใต้สัญญาอนุญาต [MIT](LICENSE)
+Released under the [MIT License](LICENSE).
