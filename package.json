@@ -1,0 +1,44 @@
+{
+  "name": "google-flow-prompt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Write copy-ready Google Flow prompts (Omni Flash 1.2, Veo 3.1 Lite) in Prose or opt-in JSON with consistent characters, scenes, audio, and policy-safe wording.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leanforgeth/google-flow-prompt.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "google-flow-prompt": "./bin/google-flow-prompt.mjs"
+  },
+  "files": [
+    "bin/google-flow-prompt.mjs",
+    "skills/google-flow-prompt/**",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "validate": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_package.py",
+    "export:gemini": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/export_gemini_skill.py",
+    "test": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v"
+  },
+  "keywords": [
+    "agent-skills",
+    "google-flow",
+    "veo",
+    "omni-flash",
+    "video-prompt",
+    "thai",
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./skills/google-flow-prompt"
+    ]
+  }
+}

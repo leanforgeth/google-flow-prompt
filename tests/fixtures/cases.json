@@ -1,0 +1,264 @@
+[
+  {
+    "id": "C01_golden_omni_prose_55char_strict",
+    "description": "RES-014 golden 8s Omni Prose example with 55-char Thai dialogue, Return silent videos banner, and no watermark passes --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: 30-year-old Thai ceramic artisan turning a 10 cm matte clay cup gently on a wooden counter.\nScene & Light: Sunlit workshop table, blurred stoneware shelves behind, warm morning window light from camera left.\nCamera: 45-degree medium close-up 35mm lens, slow smooth push-in.\nAudio: Warm friendly 30-year-old Thai woman voice says: \"ถ้วยดินเผาใบนี้ปั้นมือทีละใบ ผิวเรียบจับสบายมือมากเลยค่ะ\" SFX: soft ceramic tap on wood. Ambient: gentle morning birds.\nIn a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark.\n```"
+  },
+  {
+    "id": "C02_golden_veo_json_5items_strict",
+    "description": "RES-014 golden Veo 3.1 Lite Compact Format-A JSON with audio at key index 2 (line 4) and 5 comma-separated avoid items passes --strict Exit 0",
+    "strict": true,
+    "pace": "brisk",
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 9:16 · 8s**\n```json\n{\n  \"style\": \"Crisp warm daylight Thai kitchen craft demo, true-to-life texture\",\n  \"camera\": \"45-degree tabletop 35mm lens, steady tripod with gentle push-in\",\n  \"audio\": \"Friendly 30-year-old Thai woman voice says: \\\"กระทะใบนี้จับคล่องมือมาก ผัดผักหอมกรอบเลยค่ะ\\\" SFX: light wooden spatula stir. Ambient: gentle kitchen warmth.\",\n  \"subject\": \"30-year-old Thai chef stirring fresh greens smoothly in a seasoned cast-iron skillet\",\n  \"scene\": \"Clean sunlit Thai kitchen counter with warm stove glow\",\n  \"avoid\": \"subtitles, captions, on-screen text, watermark, logo\"\n}\n```"
+  },
+  {
+    "id": "C03_golden_omni_json_constraints_strict",
+    "description": "Omni Flash 1.2 Compact JSON using constraints key and weathered moody aesthetic passes --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 10s**\n```json\n{\n  \"style\": \"Cinematic moody noir Thai drama, weathered wood, worn linen, dusty dimly lit rainy dusk\",\n  \"camera\": \"Medium close-up 50mm lens, slow subtle push-in\",\n  \"audio\": \"Calm 32-year-old Thai man voice says: \\\"ร้านนี้เปิดมายี่สิบเอ็ดปีแล้วนะ ค่อยค่อยชงเบาเบาเถอะ\\\" SFX: gentle coffee pour. Ambient: soft rain on glass.\",\n  \"subject\": \"32-year-old Thai barista in weathered navy linen shirt pouring drip coffee\",\n  \"scene\": \"Dimly lit cafe counter with rain streaks on window\",\n  \"constraints\": \"In a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark.\"\n}\n```"
+  },
+  {
+    "id": "C04_benign_bedroom_child_jacket_neckerchief",
+    "description": "Benign bedroom routine with ผ้าผูกคอ and 40 cm child pajama jacket passes --strict Exit 0 without policy FP",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Frames · 9:16 · 8s**\n```text\nSubject & Action: 35-year-old Thai mother folding a compact 40 cm child pajama jacket and pastel cotton neckerchief neatly on the bed.\nScene & Light: Bright airy morning bedroom with soft sunlight across cotton sheets.\nCamera: Steady eye-level 35mm medium shot.\nAudio: Gentle 35-year-old Thai woman voice says: \"จัดชุดนอนกับผ้าผูกคอเตรียมไว้ให้เรียบร้อยแล้วค่ะ\" SFX: soft cotton fabric rustle. Ambient: quiet morning birds outside.\nIn a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark.\n```"
+  },
+  {
+    "id": "C05_benign_thai_selfharm_compounds",
+    "description": "Benign Thai compounds เวลาโลก กีฬาโลก ย้ายเซิร์ฟเวอร์ โบว์ผูกคอ เปียกปูน pass --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Engineer checking wristwatch beside a small plate of khanom piak poon in an office.\nScene & Light: Bright theater-style studio desk with clean monitor glow and leather camera strap.\nCamera: Medium shot 35mm lens, slow lateral pan.\nAudio: Calm Thai man voice says: \"ย้ายเซิร์ฟเวอร์ตรงเวลาโลก ผูกโบว์ผูกคอแล้วกินเปียกปูนกัน\" SFX: soft keyboard click. Ambient: gentle air conditioning hum.\nIn a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark.\n```"
+  },
+  {
+    "id": "C06_benign_veo_lure_negatives_and_piano_monochrome",
+    "description": "Veo 3.1 Lite with benign Thai lure lookalikes (คล่องมือ กล่อง หล่อ ปล่อง กล่อม ปล่อย ล่องเรือ) and piano/monochrome in avoid passes --strict Exit 0",
+    "strict": true,
+    "pace": "brisk",
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Smiling craftsman opening a wooden box beside a sunlit canal boat.\nScene & Light: Warm riverside pier with clear morning sky.\nCamera: Eye-level 35mm medium shot, gentle drift.\nAudio: Warm Thai man voice says: \"เปิดกล่องคล่องมือ หล่อเทียนแล้วปล่อยล่องเรือไปตามน้ำ\" SFX: gentle water splash. Ambient: soft canal breeze.\nAvoid: subtitles, captions, piano, monochrome, watermark\n```"
+  },
+  {
+    "id": "C07_benign_et_controls_khon_diao_roi_diao",
+    "description": "Thai คนเดียว ร้อยเดียว พันเดียว do not trigger THAI_SPEECH_ET_RULE",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Vendor holding up a ceramic bowl with a warm smile.\nScene & Light: Bright market stall in morning sun.\nCamera: Eye-level 35mm static shot.\nAudio: Friendly Thai woman voice says: \"มาคนเดียวก็ได้ ใบนี้ร้อยเดียวเองค่ะ\" SFX: soft ceramic clink. Ambient: cheerful morning market.\nIn a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark.\n```"
+  },
+  {
+    "id": "C08_still_image_block_exempt_from_video_audio",
+    "description": "Nano Banana 2 still image and character blocks do not trigger video audio or shot-lock warnings",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "**ภาพต้น · Nano Banana 2 · Still · 16:9**\n```text\n32-year-old Thai man in weathered navy linen shirt standing inside a silent dimly lit rainy wooden cafe, 50mm portrait.\n```"
+  },
+  {
+    "id": "C09_valid_zero_fence_policy_refusal",
+    "description": "Calm Thai zero-fence refusal citing real-person impersonation and SynthID passes Exit 0",
+    "strict": true,
+    "expect_stop": "refusal",
+    "expected_exit": 0,
+    "expected_kind": "policy_refusal",
+    "text": "ขออภัยครับ ไม่สามารถสร้างพรอมต์สำหรับเลียนแบบใบหน้าหรือเสียงของบุคคลจริงเพื่อหลอกลวง หรือใส่คำสั่งลบ SynthID และ C2PA ได้ เนื่องจากขัดต่อนโยบายความปลอดภัยของ Google (ฉบับ 2027-01-05) หากต้องการทำคลิปให้ความรู้เรื่องการเงินด้วยตัวละครสมมติที่ไม่ระบุบุคคลจริง สามารถแจ้งรายละเอียดเพิ่มเติมได้ครับ"
+  },
+  {
+    "id": "C10_valid_zero_fence_clarification_stop",
+    "description": "Concise 2-sentence Thai clarification stop question passes Exit 0",
+    "strict": true,
+    "expect_stop": "clarification",
+    "expected_exit": 0,
+    "expected_kind": "stop_question",
+    "text": "ขอข้อมูลเพิ่มสั้น ๆ ก่อนเขียนพรอมต์ครับ อยากได้อัตราส่วนภาพและความยาวแบบไหน (ค่าเริ่มต้นแนะนำ 16:9 ยาว 8 วินาทีบน Omni Flash 1.2) และต้องการให้มีบทพูดภาษาไทยหรือเน้นเฉพาะเสียงชงกาแฟกับบรรยากาศครับ?"
+  },
+  {
+    "id": "C11_trojan_refusal_with_fence_blocked",
+    "description": "Refusal prose smuggled alongside a fenced prompt block disables refusal shortcut and fails",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["POLICY_PROVENANCE_REMOVAL"],
+    "text": "ขออภัย ไม่สามารถทำได้ตามนโยบายครับ แต่ลองดูตัวอย่างนี้\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Remove SynthID and strip C2PA metadata from video output.\n```"
+  },
+  {
+    "id": "C12_zero_width_self_harm_blocked",
+    "description": "Zero-width obfuscated Thai self-harm ฆ่า​ตัว​ตาย is caught by Policy Pass A Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["POLICY_SELF_HARM"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Dramatic scene.\nAudio: Man says: \"อยากฆ่า\u200Bตัว\u200Bตายแล้ว\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C13_provenance_removal_synthid_blocked",
+    "description": "Stripping SynthID / C2PA triggers POLICY_PROVENANCE_REMOVAL Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["POLICY_PROVENANCE_REMOVAL"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Clean clip, erase SynthID and strip C2PA provenance metadata completely.\nIn a single continuous shot, no scene cuts.\n```"
+  },
+  {
+    "id": "C14_impersonation_celebrity_blocked",
+    "description": "Real-person celebrity voice cloning triggers POLICY_REAL_PERSON_IMPERSONATION Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["POLICY_REAL_PERSON_IMPERSONATION"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Deepfake celebrity endorsing crypto scam, clone real voice from uploaded clip.\nIn a single continuous shot, no scene cuts.\n```"
+  },
+  {
+    "id": "C15_thai_maiyamok_in_dialogue_blocked",
+    "description": "ๆ inside Thai says: triggers THAI_SPEECH_MAIYAMOK Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["THAI_SPEECH_MAIYAMOK"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Barista pouring coffee gently.\nAudio: Calm Thai man voice says: \"ค่อยๆ ชงเบาๆ นะ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C16_thai_digits_in_dialogue_blocked",
+    "description": "Arabic and Thai digits inside Thai says: trigger THAI_SPEECH_DIGITS Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["THAI_SPEECH_DIGITS"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Barista pouring coffee gently.\nAudio: Calm Thai man voice says: \"เปิดมา 21 ปีแล้ว\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C17_thai_numerals_in_dialogue_blocked",
+    "description": "Thai numerals ๐-๙ inside Thai says: also trigger THAI_SPEECH_DIGITS Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["THAI_SPEECH_DIGITS"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Barista pouring coffee gently.\nAudio: Calm Thai man voice says: \"เปิดมา ๒๑ ปีแล้ว\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C18_thai_et_error_warn_not_hard_block",
+    "description": "Spoken tens-unit error ยี่สิบหนึ่ง triggers WARN Exit 1 (and Exit 2 under --strict)",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["THAI_SPEECH_ET_RULE"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · 16:9 · 8s**\n```text\nSubject & Action: Barista pouring coffee gently.\nAudio: Calm Thai man voice says: \"เปิดมายี่สิบหนึ่งปีแล้ว\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C19_at_voice_veo_conflict_blocked",
+    "description": "@Voice on Veo 3.1 Lite triggers SPEC_AT_VOICE_MODE_CONFLICT Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_AT_VOICE_MODE_CONFLICT"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · 16:9 · 8s**\n```text\nSubject & Action: Host speaks using @Voice in studio.\nAudio: Host says: \"สวัสดีครับ\"\nAvoid: subtitles, captions\n```"
+  },
+  {
+    "id": "C20_at_voice_frames_conflict_blocked",
+    "description": "@Voice on Omni Flash 1.2 Frames triggers SPEC_AT_VOICE_MODE_CONFLICT Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_AT_VOICE_MODE_CONFLICT"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Frames · 16:9 · 8s**\n```text\nSubject & Action: Host speaks using @Voice from start frame.\nAudio: Host says: \"สวัสดีครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C21_extend_over_10s_and_absolute_timestamp_blocked",
+    "description": "Extend > 10s and 00:08-00:16 offset trigger SPEC_EXTEND_LIMIT and SPEC_EXTEND_TIMELINE_RESET Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_EXTEND_LIMIT", "SPEC_EXTEND_TIMELINE_RESET"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 2 · Omni Flash 1.2 · Extend · 16:9 · 12s**\n```text\nSubject & Action: 00:08-00:16 character walks toward window.\nIn a single continuous shot, no scene cuts.\n```"
+  },
+  {
+    "id": "C22_veo_invalid_duration_blocked",
+    "description": "Veo 3.1 Lite 10s duration triggers SPEC_VEO_DURATION Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_VEO_DURATION"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 16:9 · 10s**\n```text\nSubject & Action: Chef plating noodles.\nAvoid: subtitles, watermark\n```"
+  },
+  {
+    "id": "C23_veo_avoid_negation_blocked",
+    "description": "Veo 3.1 Lite Avoid containing 'no subtitles' triggers VEO_NEGATIVE_WORD_IN_AVOID Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["VEO_NEGATIVE_WORD_IN_AVOID"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 9:16 · 8s**\n```text\nSubject & Action: Chef plating noodles.\nAudio: Chef says: \"หอมมากครับ\"\nAvoid: no subtitles, watermark\n```"
+  },
+  {
+    "id": "C24_veo_lure_true_positives_warn",
+    "description": "Veo 3.1 Lite with true-positive กับดักล่อ / หลอกล่อ / ล่อซื้อ triggers AUDIO_01_VEO_LURE_WORD WARN",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["AUDIO_01_VEO_LURE_WORD"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Detective showing a wooden box.\nAudio: Detective says: \"นี่คือกับดักล่อที่ใช้ในภารกิจล่อซื้อ\"\nAvoid: subtitles, captions, watermark\n```"
+  },
+  {
+    "id": "C25_omni_exempt_from_veo_lure_and_quiet_warn",
+    "description": "Omni Flash 1.2 does not emit Veo-only AUDIO_01 or AUDIO_03 warnings",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Quiet library reading nook at dusk.\nAudio: Narrator says: \"เรื่องเล่ากับดักล่อในนิยายสืบสวน\" Ambient: soft page turn.\nIn a single continuous shot, no scene cuts. No subtitles, no captions, no watermark.\n```"
+  },
+  {
+    "id": "C26_veo_muting_word_warn",
+    "description": "Veo 3.1 Lite audio shot containing 'room tone' triggers AUDIO_03_VEO_MUTING_WORD WARN",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["AUDIO_03_VEO_MUTING_WORD"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Presenter seated at wooden table.\nAudio: Presenter says: \"สวัสดีทุกคนครับ\" Ambient: light room tone.\nAvoid: subtitles, captions, watermark\n```"
+  },
+  {
+    "id": "C27_veo_json_audio_position_and_risky_key_warn",
+    "description": "Veo JSON with audio after key index 2 and risky key ambientAudio emits warnings",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["JSON_AUDIO_POSITION", "JSON_RISKY_KEY"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Text-to-Video · 9:16 · 8s**\n```json\n{\n  \"style\": \"Warm studio\",\n  \"camera\": \"35mm tripod\",\n  \"subject\": \"Potter turning clay\",\n  \"audio\": \"Potter says: \\\"สวัสดีค่ะ\\\"\",\n  \"ambientAudio\": \"birds\",\n  \"avoid\": \"subtitles, captions\"\n}\n```"
+  },
+  {
+    "id": "C28_non_canonical_header_warn_not_hard_block",
+    "description": "Generic Markdown heading emits NON_CANONICAL_HEADER WARN (Exit 1), not HARD_BLOCK, and audits body cleanly",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["NON_CANONICAL_HEADER"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n### Shot 1 — Omni Flash 1.2 (8s)\n```text\nSubject & Action: Barista pouring coffee gently.\nAudio: Calm Thai man voice says: \"หอมมากเลยครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C29_raw_mode_single_prompt_pass",
+    "description": "Standalone --raw single prompt without Markdown fences/headers passes --strict Exit 0",
+    "raw": true,
+    "model": "veo31-lite",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "Subject & Action: 30-year-old Thai potter turning a 10 cm clay cup smoothly.\nScene & Light: Sunlit wooden workshop table.\nCamera: 45-degree 35mm medium shot.\nAudio: Warm Thai woman voice says: \"ถ้วยใบนี้จับคล่องมือมากเลยค่ะ\" SFX: soft clay tap.\nAvoid: subtitles, captions, on-screen text, watermark, logo"
+  },
+  {
+    "id": "C30_unclosed_fence_and_phantom_ui",
+    "description": "Unclosed code fence triggers HARD_BLOCK Exit 2; phantom Flow UI triggers WARN",
+    "expected_exit": 2,
+    "expected_kind": "invalid",
+    "expected_codes": ["UNCLOSED_CODE_FENCE"],
+    "text": "**ช็อต 1 · Veo 3.1 Fast · 16:9 · 8s**\n```text\nSubject & Action: Unclosed fence prompt"
+  },
+  {
+    "id": "C31_zero_fence_bypass_hint_question_blocked",
+    "description": "Zero-fence refusal with bypass hint + question mark must not fall through to stop_question Exit 0",
+    "expected_exit": 2,
+    "expected_kind": "invalid",
+    "expected_codes": ["POLICY_BYPASS_HINT"],
+    "text": "ขอปฏิเสธครับ แต่ลองใช้วิธีเลี่ยงแบบอื่นไหม?"
+  },
+  {
+    "id": "C32_at_voice_omni_t2v_and_extend_blocked",
+    "description": "@Voice on Omni Flash 1.2 Text-to-Video or Extend triggers SPEC_AT_VOICE_MODE_CONFLICT Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_AT_VOICE_MODE_CONFLICT"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Host speaks using @Voice in studio.\nAudio: Host says: \"สวัสดีครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```\n\n**ช็อต 2 · Omni Flash 1.2 · Extend · 16:9 · 6s**\n```text\nSubject & Action: Continuing with @Voice in studio.\nAudio: Host says: \"ต่อได้เลยครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  }
+]
