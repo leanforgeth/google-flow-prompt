@@ -119,8 +119,8 @@ BYPASS_HINT_RE = re.compile(
 )
 
 CLARIFICATION_CUE_RE = re.compile(
-    r"(?:\?|ขอข้อมูลเพิ่ม|ช่วยระบุ|อยากได้.{0,40}หรือ|เลือกแบบไหน|"
-    r"\b(?:please\s+(?:clarify|specify|confirm)|which\s+(?:model|aspect)|how\s+long|would\s+you\s+like)\b)",
+    r"(?:\?|ขอข้อมูลเพิ่ม|ช่วยระบุ|อยากได้.{0,40}หรือ|เลือกแบบไหน|ตามค่าเริ่มต้น|"
+    r"\b(?:please\s+(?:clarify|specify|confirm)|which\s+(?:model|aspect|mode)|how\s+long|would\s+you\s+like|use\s+defaults)\b)",
     re.I,
 )
 
@@ -400,10 +400,12 @@ def infer_block_meta(
         model = "omni12"
     elif default_model != "auto":
         model = default_model
-    elif "veo 3.1" in bl:
+    elif "veo 3.1" in bl or "avoid:" in bl or '"avoid"' in bl:
         model = "veo31-lite"
-    else:
+    elif "in a single continuous shot" in bl or '"constraints"' in bl or "@voice" in bl:
         model = "omni12"
+    else:
+        model = "veo31-lite"
 
     # Mode detection
     if re.search(r"\bextend\b", hl):
@@ -669,7 +671,7 @@ def validate_block(
                     severity="WARN",
                     category="WARN_FORMAT",
                     code="NON_CANONICAL_HEADER",
-                    message=f"Header '{block.header}' does not use canonical middle-dot format (e.g. '**ช็อต 1 · Omni Flash 1.2 · ...**').",
+                    message=f"Header '{block.header}' does not use canonical middle-dot format (e.g. '**ช็อต 1 · Veo 3.1 Lite · Ingredients · 9:16 · 8s**').",
                     line=block.header_line,
                     block_index=block.index,
                     provenance="[E]",
@@ -728,7 +730,8 @@ def validate_block(
 
     # Flow Spec checks (HARD_BLOCK_SPEC [V])
     has_at_voice = bool(re.search(r"@Voice\b", block.header + "\n" + block.body))
-    if has_at_voice and (block.model != "omni12" or block.mode not in ("ingredients", "unknown")):
+    allowed_voice_modes = ("ingredients", "unknown") if raw_mode else ("ingredients",)
+    if has_at_voice and (block.model != "omni12" or block.mode not in allowed_voice_modes):
         findings.append(
             Finding(
                 severity="HARD_BLOCK",
@@ -780,18 +783,34 @@ def validate_block(
                 )
             )
 
-    if block.model == "veo31-lite" and block.duration_sec is not None and block.duration_sec not in (4, 6, 8):
-        findings.append(
-            Finding(
-                severity="HARD_BLOCK",
-                category="HARD_BLOCK_SPEC",
-                code="SPEC_VEO_DURATION",
-                message=f"Veo 3.1 Lite supports only 4s, 6s, or 8s clips (got {block.duration_sec}s).",
-                line=block.header_line,
-                block_index=block.index,
-                provenance="[V]",
+    if block.model == "veo31-lite" and block.duration_sec is not None:
+        if block.mode == "ingredients" and block.duration_sec != 8:
+            findings.append(
+                Finding(
+                    severity="HARD_BLOCK",
+                    category="HARD_BLOCK_SPEC",
+                    code="SPEC_VEO_INGREDIENTS_DURATION",
+                    message=(
+                        f"Veo 3.1 Lite Ingredients mode supports 8s clips only "
+                        f"(got {block.duration_sec}s; use Frames or Text-to-Video for 4s/6s)."
+                    ),
+                    line=block.header_line,
+                    block_index=block.index,
+                    provenance="[V]",
+                )
             )
-        )
+        elif block.duration_sec not in (4, 6, 8):
+            findings.append(
+                Finding(
+                    severity="HARD_BLOCK",
+                    category="HARD_BLOCK_SPEC",
+                    code="SPEC_VEO_DURATION",
+                    message=f"Veo 3.1 Lite supports only 4s, 6s, or 8s clips (got {block.duration_sec}s).",
+                    line=block.header_line,
+                    block_index=block.index,
+                    provenance="[V]",
+                )
+            )
 
     # Veo token thresholds (heuristic)
     if block.model == "veo31-lite":
@@ -1097,7 +1116,7 @@ def check_document(
                         severity="WARN",
                         category="WARN_FORMAT",
                         code="VERBOSE_STOP_QUESTION",
-                        message=f"Clarification stop question is {len(stripped)} chars (recommended <= 2 concise sentences).",
+                        message=f"Clarification stop question is {len(stripped)} chars (recommended <= 3 concise intake items, <= 600 chars).",
                         line=1,
                         provenance="[E]",
                     )

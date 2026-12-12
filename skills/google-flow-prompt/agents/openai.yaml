@@ -1,4 +1,4 @@
 interface:
   display_name: "Google Flow Prompt"
-  short_description: "Write copy-ready Google Flow prompts (Omni Flash 1.2, Veo 3.1 Lite) with character, scene, audio, and policy checks"
-  default_prompt: "Use $google-flow-prompt to write copy-ready Google Flow prompts for this request, selecting the right model and locking character, scene, audio, spoken dialogue, and safety policy checks."
+  short_description: "Write copy-ready Google Flow prompts (Veo 3.1 Lite, Omni Flash 1.2) with hybrid intake, 2-turn Ingredients workflow, audio, and policy checks"
+  default_prompt: "Use $google-flow-prompt to run a compact intake if details are missing, default to Veo 3.1 Lite with 2-turn Character Ingredients (or Frames/Omni when requested), and write copy-ready Google Flow prompts with policy and audio checks."

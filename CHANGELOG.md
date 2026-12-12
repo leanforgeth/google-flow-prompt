@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-12
+- Switched the default video model to **Veo 3.1 Lite** (lower credit/effort cost) across `SKILL.md`, `references/flow-models-and-modes.md`, `agents/openai.yaml`, and READMEs, with **Omni Flash 1.2** recommended when `@Voice`, `Extend`, `V2V`, or `3–15s` clips are needed.
+- Upgraded `Step 1` to a compact 1-round Hybrid Intake Grill (`<= 3` items, `<= 600` chars, zero code fences, auto-skipped when brief details are complete) offering **2-Turn Character `Ingredients` -> Direct Shots (Default, no Start Frames)**, **Start-Frame `Frames`**, and **Standalone `Text-to-Video`**.
+- Separated mode-specific visual rules (`Ingredients` omits repeated face/outfit descriptions while locking 4-layer `Scene & Light` + `cm` `Physical Scale Lock` every shot; `Frames` stays Motion-First) and added mandatory bottom alternative-mode `Tip:` reminders on every prompt output.
+- Updated `skills/google-flow-prompt/scripts/check_flow_prompt.py` to enforce Veo `Ingredients` `8s`-only duration (`SPEC_VEO_INGREDIENTS_DURATION`), require explicit `Ingredients` mode on Markdown `@Voice` blocks, recognize `ตามค่าเริ่มต้น`/`use defaults` intake cues, and added fixtures `C33`–`C36`.
+
 ## 1.0.1 — 2026-12-12
 - Translated `skills/google-flow-prompt/SKILL.md` and `skills/google-flow-prompt/agents/openai.yaml` into English for global readability on `skills.sh` while preserving all Google Flow model/mode rules, safety gates, and Thai spoken dialogue rules (`ๆ`, digits, `เอ็ด`).
 - Included the English root `README.md` with Thai documentation preserved at `README.th.md` (merged in PR #2).

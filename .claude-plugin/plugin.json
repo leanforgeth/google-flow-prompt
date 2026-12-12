@@ -1,7 +1,7 @@
 {
   "name": "google-flow-prompt",
-  "version": "1.0.1",
-  "description": "Write copy-ready Google Flow prompts (Omni Flash 1.2, Veo 3.1 Lite) in Prose or opt-in JSON with consistent characters, scenes, audio, and policy-safe wording.",
+  "version": "1.1.0",
+  "description": "Write copy-ready Google Flow prompts (Veo 3.1 Lite, Omni Flash 1.2) in Prose or opt-in JSON with consistent characters, scenes, audio, and policy-safe wording.",
   "author": {
     "name": "LeanForgeTH",
     "url": "https://github.com/leanforgeth"

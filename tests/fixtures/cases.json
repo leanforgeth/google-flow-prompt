@@ -260,5 +260,38 @@
     "expected_kind": "prompts",
     "expected_codes": ["SPEC_AT_VOICE_MODE_CONFLICT"],
     "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Omni Flash 1.2 · Text-to-Video · 16:9 · 8s**\n```text\nSubject & Action: Host speaks using @Voice in studio.\nAudio: Host says: \"สวัสดีครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```\n\n**ช็อต 2 · Omni Flash 1.2 · Extend · 16:9 · 6s**\n```text\nSubject & Action: Continuing with @Voice in studio.\nAudio: Host says: \"ต่อได้เลยครับ\"\nIn a single continuous shot, no scene cuts. No subtitles.\n```"
+  },
+  {
+    "id": "C33_valid_hybrid_intake_grill_3items_strict",
+    "description": "Compact 3-item Thai Hybrid intake menu (<= 600 chars, zero fences, Veo default + Ingredients default) passes --strict Exit 0",
+    "strict": true,
+    "expect_stop": "clarification",
+    "expected_exit": 0,
+    "expected_kind": "stop_question",
+    "text": "ก่อนเริ่มงาน ขอเช็ก 3 ข้อสั้น ๆ ครับ (ตอบ 'ตามค่าเริ่มต้น' ได้เลย):\n1. เนื้อเรื่องคร่าว ๆ / จำนวนช็อตและบทพูด (ค่าเริ่มต้น: ช่วยวางโครง + แนะนำตัวละคร 1–2 คน)\n2. สัดส่วนและรุ่น (ค่าเริ่มต้น: 9:16 · Veo 3.1 Lite 8s ประหยัดเครดิต; ถ้าต้องการ @Voice หรือเกิน 8s ใช้ Omni Flash 1.2)\n3. โหมดเริ่มงาน: (ก) แนบตัวละครยิงช็อตเลย 2 รอบ (Ingredients, ค่าเริ่มต้น) หรือ (ข) สร้างภาพต้นก่อน (Frames) / ช็อตเดี่ยว (Text-to-Video)?"
+  },
+  {
+    "id": "C34_turn1_character_only_with_bottom_tip_strict",
+    "description": "Turn 1 character-only Nano Banana 2 prompt with story intro and bottom alternative-mode Tip passes --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "สรุปเรื่องสั้น 2 ช็อต: ช่างปั้นดินเผาสาธิตถ้วยกาแฟทำมือในสตูดิโอแสงเช้า แนะนำตัวละคร 1 คน (นก)\n\n**ตัวละคร 1 · Nano Banana 2 · Still · 9:16**\n```text\n30-year-old Thai ceramic artisan woman with shoulder-length black hair tied loosely, warm smile, wearing an olive linen apron over a cream cotton shirt, standing front and three-quarter pose against a clean neutral studio backdrop, natural soft daylight, 50mm portrait.\n```\n\nเจนภาพตัวละครแล้วแจ้งได้เลยครับ เดี๋ยวออกพรอมต์ช็อตวิดีโอรอบที่ 2 ให้ทันที\n\nTip: หากอยากคุมผังฉากและขนาดวัตถุเป๊ะทุกช็อตหรือใช้คลิป 4s/6s สั่งเปลี่ยนเป็นโหมดภาพต้น (Frames) ได้ครับ หรือถ้าต้องการล็อกเสียง @Voice สลับเป็น Omni Flash 1.2 ได้เลย"
+  },
+  {
+    "id": "C35_turn2_veo_ingredients_8s_shots_with_tip_strict",
+    "description": "Turn 2 Veo 3.1 Lite Ingredients 8s multi-shot output with Return silent videos banner, 4-layer scene, cm scale lock, and bottom Tip passes --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · 9:16 · 8s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 standing behind the wooden workbench, lifting a 10 cm matte clay cup smoothly toward the camera with a gentle smile.\nScene & Light: Foreground edge of weathered teak table; sunlit ceramic studio desk in midground; blurred stoneware shelves in background; warm morning window light from camera left.\nCamera: 45-degree medium close-up 35mm lens, slow smooth push-in.\nAudio: Warm friendly 30-year-old Thai woman voice says: \"ถ้วยดินเผาใบนี้ปั้นมือทีละใบ ผิวเรียบจับสบายมือมากเลยค่ะ\" SFX: soft ceramic tap on wood. Ambient: light morning birds.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n\n**ช็อต 2 · Veo 3.1 Lite · Ingredients · 9:16 · 8s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 pouring warm coffee steadily from a 12 cm ceramic server into the 10 cm matte clay cup on the counter.\nScene & Light: Foreground blurred linen cloth corner; sunlit teak studio table in midground; blurred stoneware shelves in background; warm morning window light from camera left.\nCamera: Eye-level 35mm medium shot, steady tripod.\nAudio: Warm friendly 30-year-old Thai woman voice says: \"รินกาแฟร้อนร้อนลงไปก็ยังจับถนัดมือไม่ร้อนนิ้วเลยค่ะ\" SFX: gentle coffee pour. Ambient: soft morning breeze.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n\nTip: หากฉากหลังหรือสัดส่วนวัตถุแกว่งข้ามช็อต หรือต้องการคลิป 4s/6s สั่งเปลี่ยนเป็นโหมดภาพต้น (Frames) ได้ครับ และถ้าต้องการล็อกเสียง @Voice หรือต่อคลิป Extend สั่งสลับเป็น Omni Flash 1.2 ได้เลย"
+  },
+  {
+    "id": "C36_veo_ingredients_6s_duration_blocked",
+    "description": "Veo 3.1 Lite Ingredients mode with 6s duration triggers SPEC_VEO_INGREDIENTS_DURATION HARD_BLOCK Exit 2",
+    "expected_exit": 2,
+    "expected_kind": "prompts",
+    "expected_codes": ["SPEC_VEO_INGREDIENTS_DURATION"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · 9:16 · 6s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 holding a 10 cm clay cup.\nScene & Light: Sunlit teak workshop counter with warm morning window light from camera left.\nCamera: Eye-level 35mm static shot.\nAudio: Warm Thai woman voice says: \"จับถนัดมือมากค่ะ\"\nAvoid: subtitles, captions, watermark\n```"
   }
 ]
