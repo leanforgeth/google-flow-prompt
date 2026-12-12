@@ -2,7 +2,7 @@
 
 **Language:** English | [ภาษาไทย](README.th.md)
 
-Shared Agent Skill for writing copy-ready **Google Flow** prompts (supporting **Omni Flash 1.2**, **Veo 3.1 Lite**, and **Nano Banana 2**), covering character consistency, 4-layer scene construction, camera direction, 3-stem audio, clean Thai spoken dialogue, and Google safety policy gates.
+Shared Agent Skill for writing copy-ready **Google Flow** prompts (**Veo 3.1 Lite** default for lower credit cost, **Omni Flash 1.2**, and **Nano Banana 2**), featuring a compact 1-round intake grill, a 2-turn Character `Ingredients` -> Direct Shots default workflow (with Start-Frame `Frames` and `Text-to-Video` alternatives plus bottom mode tips), 4-layer scene construction, 3-stem audio, clean Thai spoken dialogue, and Google safety policy gates.
 
 Researched and verified through Lean Research Council (`RES-014` and `RES-015`) with a zero-dependency package structure (Python 3.9+ stdlib and Node >= 18 built-ins).
 
