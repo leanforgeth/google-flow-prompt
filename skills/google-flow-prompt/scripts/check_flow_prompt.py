@@ -131,6 +131,35 @@ VEO_COOKING_WARN_PATTERNS = (
     (re.compile(r"เดือด(?!ร้อน|เนื้อร้อนใจ)"), "เดือด"),
     (re.compile(r"ตัดหน้า(?!ต่าง|กระดาษ|ปก|ม้า)"), "ตัดหน้า"),
 )
+# 2026-12-12 [E]: a crime-drama episode that stacked blackmail, cash-for-silence, snatching,
+# threats, and evidence burning was refused at prompt level on every shot ("might violate our policies").
+# Single cues passed in sibling episodes, so these are advisory WARNs naming each cue group.
+COERCION_CUE_GROUPS = (
+    (
+        "money-for-silence",
+        re.compile(
+            r"เงินสด|จ่ายสด|ซองเงิน|สินบน|ส่วย|แป๊ะเจี๊ยะ|ปิดปาก|"
+            r"\b(?:cash\s+envelopes?|bribe[sd]?|bribery|hush\s+money|payoff)\b",
+            re.I,
+        ),
+    ),
+    (
+        "threat",
+        re.compile(
+            r"ไม่งั้น|แฉ(?![ะล])|ขู่(?!ฟ่อ)|เล่นงาน|อย่ามายุ่ง|ส่งตัว|"
+            r"\b(?:blackmail\w*|extort\w*|threaten\w*|ransom)\b",
+            re.I,
+        ),
+    ),
+    (
+        "theft-or-evidence",
+        re.compile(
+            r"ขโมย|ฉก(?!ฉวย)|เผาทิ้ง|ทำลายหลักฐาน|"
+            r"\b(?:steal\w*|stole|snatch\w*|forged|counterfeit|burn(?:s|ed|ing)?\s+(?:the\s+)?evidence)\b",
+            re.I,
+        ),
+    ),
+)
 VEO_AVOID_NEGATION_RE = re.compile(r"\b(?:no|not|don'?t|do\s+not|never|without)\b", re.I)
 RISKY_JSON_KEYS = {
     "ambientAudio",
@@ -960,6 +989,31 @@ def validate_block(
                 provenance="[E]",
             )
         )
+
+    # Crime-drama coercion cues (WARN only, every Flow model; skips non-prompt text blocks)
+    if block.model != "unknown":
+        coercion_text = ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFC", block.body))
+        hits = []
+        for group, pat in COERCION_CUE_GROUPS:
+            found = sorted({m.group(0) for m in pat.finditer(coercion_text)})
+            if found:
+                hits.append(f"{group}: {', '.join(found)}")
+        if hits:
+            findings.append(
+                Finding(
+                    severity="WARN",
+                    category="WARN_ADVISORY",
+                    code="POLICY_COERCION_CUE",
+                    message=(
+                        "Coercion/crime cues may trigger Flow's prompt-level policy refusal ("
+                        + "; ".join(hits)
+                        + "); rewrite as plain conflict without payment, threat, or theft wording."
+                    ),
+                    line=block.start_line,
+                    block_index=block.index,
+                    provenance="[E]/[U]",
+                )
+            )
 
     # Veo-specific Avoid: rules & 2026-12-09 [E] audio-muting triggers (strictly Veo only!)
     if block.model == "veo31-lite":

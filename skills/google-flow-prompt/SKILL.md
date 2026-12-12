@@ -7,7 +7,7 @@ description: >-
   silent/blocked prompts.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "LeanForgeTH"
 ---
 
@@ -43,7 +43,7 @@ Load only the reference file needed (do not duplicate rules):
 - Read [Flow Models and Modes](references/flow-models-and-modes.md) when choosing models/modes (`Ingredients`, `Frames`, `Text-to-Video`, `Extend`, `V2V`), checking Veo `8s` `Ingredients` / `@Voice` eligibility, verifying intake/tip templates, or avoiding non-existent Flow UI features.
 - Read [Genres, Camera and JSON](references/genres-camera-and-json.md) when designing 4-layer scenes, camera moves, physical scale, `Ingredients` vs `Frames` visual rules, or Compact Format-A JSON (opt-in only).
 - Read [Dialogue and Audio](references/dialogue-and-audio.md) when writing Thai dialogue, checking syllable budgets, locking character voices, or mixing 3-stem audio and English signage.
-- Read [Policy and Troubleshooting](references/policy-and-troubleshooting.md) when handling sensitive themes (cooking, action, bedroom, children), sanitizing trigger words, or fixing silent/blocked clips.
+- Read [Policy and Troubleshooting](references/policy-and-troubleshooting.md) when handling sensitive themes (cooking, action, bedroom, children, crime drama), sanitizing trigger words, or fixing silent/blocked clips.
 - **Step 2 passes when:** Model, mode, turn plan, duration, and references match verified Flow specs.
 
 ## Step 3 — Write Copy-Ready Prompts
@@ -56,6 +56,7 @@ Mandatory rules:
   - **`Frames` (Start Frame / last-frame chaining):** **Motion-First** — describe only movement, camera motion, lighting shifts, and audio; omit static appearance/props already in the Start Frame.
   - **`Text-to-Video`:** Include concise subject/wardrobe, 4-layer `Scene & Light`, `Physical Scale Lock`, camera, and audio.
 - **Single continuous shot:** One continuous beat per clip; include `In a single continuous shot, no scene cuts.` on `Omni Flash 1.2`.
+- **Conflict without coercion:** Never stack threats, cash-for-silence props, theft, or evidence burning in villain beats; write plain clashes with neutral props.
 - **Clean Thai speech:** Spell out every word; never use `ๆ` or digits (`0–9`, `๐–๙`); spell tens-unit `1` as `เอ็ด` (`21` -> `ยี่สิบเอ็ด`).
 - **Model-specific negatives:** `Veo 3.1 Lite` uses `Avoid:` with `<= 5` comma-separated bare nouns and zero `no`/`not`/`don't`/`without`; `Omni Flash 1.2` uses natural sentences (`No subtitles, no captions, no on-screen text, no watermark.`).
 - **Top audio reminder:** Place a `Return silent videos` reminder at the top of audio video outputs (`Before generating in Flow: check Settings -> disable Return silent videos`).

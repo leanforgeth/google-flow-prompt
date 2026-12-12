@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Write copy-ready Google Flow prompts (Veo 3.1 Lite, Omni Flash 1.2) in Prose or opt-in JSON with consistent characters, scenes, audio, and policy-safe wording.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
       "name": "google-flow-prompt",
       "source": "./",
       "description": "Write copy-ready Google Flow prompts (Veo 3.1 Lite, Omni Flash 1.2) in Prose or opt-in JSON with consistent characters, scenes, audio, and policy-safe wording.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "MIT"
     }
   ]
