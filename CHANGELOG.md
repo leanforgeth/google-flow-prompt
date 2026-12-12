@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-12
+- Added the `POLICY_COERCION_CUE` advisory WARN to `skills/google-flow-prompt/scripts/check_flow_prompt.py`. It flags money-for-silence, threat, and theft or evidence-destruction cues in Thai and English inside every Flow prompt block (synopsis and caption blocks are skipped) after a crime-drama episode that stacked them was refused on every shot.
+- Added a **Conflict without coercion** writing rule to `SKILL.md` Step 3 and a crime-drama row plus a "might violate our policies" fix to `references/policy-and-troubleshooting.md`.
+- Added fixtures `C37`–`C38`. Bumped the synchronized manifests to `1.1.1`.
+
 ## 1.1.0 — 2026-12-12
 - Switched the default video model to **Veo 3.1 Lite** (lower credit/effort cost) across `SKILL.md`, `references/flow-models-and-modes.md`, `agents/openai.yaml`, and READMEs, with **Omni Flash 1.2** recommended when `@Voice`, `Extend`, `V2V`, or `3–15s` clips are needed.
 - Upgraded `Step 1` to a compact 1-round Hybrid Intake Grill (`<= 3` items, `<= 600` chars, zero code fences, auto-skipped when brief details are complete) offering **2-Turn Character `Ingredients` -> Direct Shots (Default, no Start Frames)**, **Start-Frame `Frames`**, and **Standalone `Text-to-Video`**.

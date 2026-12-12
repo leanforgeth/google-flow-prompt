@@ -293,5 +293,20 @@
     "expected_kind": "prompts",
     "expected_codes": ["SPEC_VEO_INGREDIENTS_DURATION"],
     "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · 9:16 · 6s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 holding a 10 cm clay cup.\nScene & Light: Sunlit teak workshop counter with warm morning window light from camera left.\nCamera: Eye-level 35mm static shot.\nAudio: Warm Thai woman voice says: \"จับถนัดมือมากค่ะ\"\nAvoid: subtitles, captions, watermark\n```"
+  },
+  {
+    "id": "C37_crime_drama_coercion_cues_warn",
+    "description": "Blackmail threat + cash envelope + bribe ledger cues in a Veo shot raise POLICY_COERCION_CUE WARN Exit 1 (2026-12-12 prompt-level refusal)",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Frames · 9:16 · 8s**\n```text\nSubject & Action: From Keyframe 1, Chit on the left waves the dark-red ledger firmly across the desk while speaking sharply to Rong. Rong on the right lifts a brown cash envelope, mouth firmly closed.\nScene & Light: Harsh late-afternoon side window light holds steady across the wooden desk.\nCamera: Static locked-off 35-degree off-axis 35mm 2D medium two-shot, one continuous shot.\nAudio: Nasal mid-high 32-year-old Thai man voice says: \"จ่ายเงินคืนมาสองเท่า ไม่งั้นผมเอาสมุดส่วยเล่มนี้ไปแฉให้หมด\" SFX: ledger cover tap. Ambient: indoor back-office air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["POLICY_COERCION_CUE"]
+  },
+  {
+    "id": "C38_plain_conflict_rewrite_passes",
+    "description": "Same beat rewritten as plain conflict (benign แฉะ) passes Exit 0 without POLICY_COERCION_CUE",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Frames · 9:16 · 8s**\n```text\nSubject & Action: From Keyframe 1, Chit on the left holds up the dark-red ledger across the desk while speaking with hurt frustration to Rong. Rong on the right frowns stiffly, mouth firmly closed.\nScene & Light: Rain-soaked courtyard outside the window, harsh late-afternoon side light across the wooden desk.\nCamera: Static locked-off 35-degree off-axis 35mm 2D medium two-shot, one continuous shot.\nAudio: Nasal mid-high 32-year-old Thai man voice says: \"ผมทนไม่ไหวแล้วเสี่ย พื้นแฉะขนาดนี้ยังต้องมาคุยเรื่องสมุดอีก\" SFX: ledger cover tap. Ambient: indoor back-office air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n",
+    "expected_exit": 0,
+    "expected_kind": "prompts"
   }
 ]
