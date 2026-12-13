@@ -1,42 +1,42 @@
-# บทพูดภาษาไทย ระบบเสียง 3 ชั้น และข้อความบนภาพ
+# Thai Dialogue, 3-Stem Audio & On-Screen Text
 
-ป้ายระดับหลักฐาน: `[V]` ยืนยันจากเอกสารทางการ · `[E]` ผลทดลองจริงบน Flow · `[U]` วรรณกรรมภาษาศาสตร์/ข้อสังเกตที่รอทดสอบเพิ่ม
+Provenance markers: `[V]` verified from official docs · `[E]` observed in real Flow tests · `[U]` linguistics literature / working heuristic pending broader testing.
 
-## 1. ระบบเสียง 3 ชั้นและการล็อกน้ำเสียงข้ามช็อต `[E]`
+## 1. 3-Stem Audio & Cross-Shot Voice Tag Lock `[E]`
 
-แยกองค์ประกอบเสียงในบรรทัด `Audio:` (หรือคีย์ `"audio"`) ให้ครบ 3 ชั้นโดยไม่ชนกัน:
-1. **Dialogue:** ระบุแท็กน้ำเสียงคงที่หน้าคำพูดทุกช็อต เช่น `Calm warm 32-year-old Thai man voice says: "..."` (ใช้แท็กคำเดียวกันทุกช็อตแม้เปลี่ยนมุมกล้อง)
-2. **SFX:** เสียงประกอบที่สัมพันธ์กับการเคลื่อนไหวจริง 1–2 เสียง เช่น `SFX: crisp wooden tap, gentle pour into ceramic cup.`
-3. **Ambient:** พื้นหลังเสียงธรรมชาติเบา ๆ เช่น `Ambient: soft rain on glass, distant cafe murmur.` (สำหรับช็อตที่ตั้งใจเงียบบน `Omni Flash 1.2` ใช้ `"No dialogue"` ได้ `[V]` แต่บน `Veo 3.1 Lite` เลี่ยงคำว่า `silence`/`quiet`/`room tone` ในช็อตที่มีเสียงพูด `[E]`)
+Separate all three audio stems cleanly inside `Audio:` (or JSON `"audio"`):
+1. **Dialogue:** Repeat the exact same voice descriptor before `says:` on every shot—e.g., `Calm warm 32-year-old Thai man voice says: "..."`—even when camera angles change.
+2. **SFX:** 1–2 tactile sounds grounded in visible motion—e.g., `SFX: crisp wooden tap, gentle pour into ceramic cup.`
+3. **Ambient:** Subtle natural environmental bed—e.g., `Ambient: soft rain on glass, distant cafe murmur.` For intentionally silent shots on `Omni Flash 1.2`, `"No dialogue"` is supported `[V]`; on `Veo 3.1 Lite`, avoid `silence`/`quiet`/`room tone` inside speaking shots `[E]`.
 
-หมายเหตุ: สิทธิ์การใช้ `@Voice` เพื่อผูกคลิปเสียงตัวละครอยู่ภายใต้ `Omni Flash 1.2 + Ingredients` ตามที่ระบุใน [Flow Models and Modes](flow-models-and-modes.md)
+Note: `@Voice` voice-asset binding is supported exclusively under `Omni Flash 1.2 + Ingredients` (see [Flow Models and Modes](flow-models-and-modes.md)).
 
-## 2. กฎความสะอาดของบทพูดภาษาไทย `[E]`
+## 2. Thai Spoken Dialogue Hygiene Rules `[E]`
 
-ตัวสังเคราะห์เสียงใน Flow มักอ่านสัญลักษณ์ผิดหรือสะดุดเมื่อเจอรูปแบบย่อ ให้ใช้กฎนี้ในข้อความหลัง `says:` ทุกครั้ง:
-- **ห้ามใช้ไม้ยมก (`ๆ`):** เขียนคำซ้ำเต็มเสมอ เช่น `เบาๆ` -> `เบาเบา`, `ค่อยๆ` -> `ค่อยค่อย`, `จริงๆ` -> `จริงจริง`
-- **ห้ามใช้ตัวเลขอารบิกหรือเลขไทย (`0–9`, `๐–๙`):** แปลงเป็นคำอ่านภาษาไทยทั้งหมด เช่น `21` -> `ยี่สิบเอ็ด`, `40` -> `สี่สิบ`, `3` -> `สาม`
-- **หลักหน่วย 1 หลังหลักสิบต้องใช้ `เอ็ด`:** `21` อ่านว่า `ยี่สิบเอ็ด` (ห้ามเขียน `ยี่สิบหนึ่ง` หรือ `ยี่สิบเดียว`), `81` อ่านว่า `แปดสิบเอ็ด` (ห้ามเขียน `แปดสิบเดียว`) ยกเว้นคำนามทั่วไปอย่าง `คนเดียว`, `ร้อยเดียว`, `พันเดียว`
-- **เว้นวรรคเฉพาะจุดหายใจ:** แบ่งวรรค 1–2 จุดต่อประโยคสั้น ๆ ไม่ใส่เครื่องหมายวงเล็บหรือสแลชในบทพูด
+Flow TTS frequently misreads abbreviations, repeat signs, or numerals. Apply these rules to every Thai utterance after `says:`:
+- **No Thai repetition mark (`ๆ`):** Spell repeated words in full (`เบาๆ` -> `เบาเบา`, `ค่อยๆ` -> `ค่อยค่อย`, `จริงๆ` -> `จริงจริง`).
+- **No Arabic or Thai digits (`0–9`, `๐–๙`):** Spell every number as Thai words (`21` -> `ยี่สิบเอ็ด`, `40` -> `สี่สิบ`, `3` -> `สาม`).
+- **Tens-unit `1` must use `เอ็ด`:** Write `21` as `ยี่สิบเอ็ด` (never `ยี่สิบหนึ่ง` or `ยี่สิบเดียว`) and `81` as `แปดสิบเอ็ด` (never `แปดสิบเดียว`). Common noun compounds such as `คนเดียว`, `ร้อยเดียว`, and `พันเดียว` remain valid.
+- **Breathing spaces only:** Use 1–2 natural pause spaces per short sentence; omit parentheses and slashes inside spoken quotes.
 
-## 3. ตารางงบพยางค์และอักขระไทยตามความยาวช็อต `[E]/[U]`
+## 3. Calibrated Thai Syllable & Character Budgets by Duration `[E]/[U]`
 
-หมายเหตุเชิงวิชาการ: อัตราการพูดภาษาไทยของมนุษย์ตาม Coupé et al. (2019) อยู่ที่ราว `4.5–4.7` พยางค์/วินาที `[U]` แต่เมื่อหักช่วงเปิดช็อตและหางเสียงของ TTS บน Flow (`~1.5s` บัฟเฟอร์) อัตราที่ปากตรงและไม่โดนตัดท้ายคำจริงอยู่ราว `3.2–4.0` พยางค์/วินาที `[E]/[U]`
+Linguistic note: Natural human Thai speech averages `4.5–4.7` syllables/sec (Coupé et al., 2019) `[U]`. Accounting for Flow TTS lead-in and tail buffers (`~1.5s`), clean lip-sync without clipped endings holds around `3.2–4.0` syllables/sec `[E]/[U]`:
 
-| ความยาวช็อต | จังหวะพูด | เพดานแนะนำ (พยางค์) | เพดานอักขระไทย (ไม่นับช่องว่าง) |
+| Shot Duration | Pace | Recommended Ceiling (Syllables) | Thai Characters (Excl. Spaces) |
 |---|---|---|---|
-| `4s` | ปกติ | `<= 10` | `<= 28` |
-| `6s` | ปกติ | `<= 16` | `<= 44` |
-| `8s` | ช้า / อารมณ์ลึก | `<= 14` | `<= 40` |
-| `8s` | ปกติ (แนะนำ) | `<= 22` | `<= 60` |
-| `8s` | กระชับ / รีวิว | `<= 24` | `<= 70` |
-| `10s` | ปกติ | `<= 28` | `<= 76` |
-| `10s` | กระชับ | `<= 30` | `<= 85` |
+| `4s` | Normal | `<= 10` | `<= 28` |
+| `6s` | Normal | `<= 16` | `<= 44` |
+| `8s` | Slow / emotional | `<= 14` | `<= 40` |
+| `8s` | Normal (recommended) | `<= 22` | `<= 60` |
+| `8s` | Brisk / review | `<= 24` | `<= 70` |
+| `10s` | Normal | `<= 28` | `<= 76` |
+| `10s` | Brisk | `<= 30` | `<= 85` |
 
-หากบทพูดยาวเกินงบ ให้แบ่งเป็น 2 ช็อต (`Frames` หรือ `Extend <= 10s`) แทนการเร่งสปีดในช็อตเดียว
+When dialogue exceeds the shot ceiling, split across two shots (`Frames` or `Extend <= 10s`) rather than cramming speech into one clip.
 
-## 4. ข้อความบนป้ายและซับไตเติล `[E]`
+## 4. On-Screen Signage & Anti-Subtitle Guards `[E]`
 
-- **ป้ายภาษาอังกฤษสั้น (`1–3` คำ):** ระบุตัวอักษรชัดเจนในเครื่องหมายคำพูดเดี่ยวพร้อมวัสดุและตำแหน่ง เช่น `warm neon sign reading 'DESIGN LAB' mounted on the concrete wall`
-- **ข้อความภาษาไทยบนภาพ:** โมเดลวิดีโอยังสะกดอักษรไทยบนป้ายเพี้ยนบ่อย ให้หลีกเลี่ยงการสั่งเขียนอักษรไทยบนฉาก และไปซ้อนในโปรแกรมตัดต่อภายหลัง
-- **กันซับไตเติลหลุด:** ช็อตพูดทุกช็อตต้องมีคำกันซับไตเติลตามไวยากรณ์ของรุ่น (`No subtitles, no captions, no on-screen text, no watermark.` สำหรับ Omni หรือ `"avoid": "subtitles, captions, on-screen text, watermark, logo"` สำหรับ Veo)
+- **Short English signs (`1–3` words):** Specify exact wording in single quotes with physical material and placement—e.g., `warm neon sign reading 'DESIGN LAB' mounted on the concrete wall`.
+- **Thai on-screen text:** Video models frequently garble Thai script on signs; avoid prompting Thai lettering in-scene and composite Thai titles in post-production.
+- **Anti-subtitle guard:** Include model-appropriate negative guards on every speaking shot (`No subtitles, no captions, no on-screen text, no watermark.` on Omni; `Avoid: subtitles, captions, on-screen text, watermark, logo` on Veo).

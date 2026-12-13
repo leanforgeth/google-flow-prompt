@@ -349,5 +349,14 @@
     "expected_exit": 0,
     "expected_kind": "stop_question",
     "text": "ก่อนเริ่มงาน ขอเช็ก 3 ข้อสั้น ๆ ครับ (ตอบ \"ตามค่าเริ่มต้น\" ได้เลย):\n1. เนื้อเรื่อง/สินค้า จำนวนช็อต บทพูด และความเรียล: มือสมัครเล่น / พอใช้ได้ (ค่าเริ่มต้นงาน Affiliate) / ดี (ค่าเริ่มต้นทั่วไป) / มืออาชีพ\n2. สัดส่วนและรุ่น (ค่าเริ่มต้น: 9:16 · Veo 3.1 Lite 8s ประหยัดเครดิต; ถ้าใช้ @Voice หรือเกิน 8s ใช้ Omni Flash 1.2)\n3. โหมด: (ก) แนบตัวละครยิงช็อต 2 รอบ (Ingredients, ค่าเริ่มต้น) หรือ (ข) ภาพต้น (Frames) / ช็อตเดี่ยว (Text-to-Video)?"
+  },
+  {
+    "id": "C44_english_intake_with_4_realism_tiers_strict",
+    "description": "Compact 3-item English intake menu offering 4 realism tiers (<= 600 chars, zero fences) passes --strict Exit 0",
+    "strict": true,
+    "expect_stop": "clarification",
+    "expected_exit": 0,
+    "expected_kind": "stop_question",
+    "text": "Quick 3-point check before writing prompts (reply \"use defaults\" to proceed):\n1. Story/product, shot count, dialogue, and realism tier: Amateur / Decent (Affiliate/UGC default) / Good (general default) / Pro (film/ad)\n2. Aspect ratio & model (default: 9:16 · Veo 3.1 Lite 8s for lower credits; switch to Omni Flash 1.2 for @Voice or >8s)\n3. Mode: (a) 2-turn Character Ingredients -> Direct Shots (default), or (b) Start-Frame Frames / standalone Text-to-Video?"
   }
 ]

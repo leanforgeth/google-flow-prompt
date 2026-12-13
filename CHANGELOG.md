@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 2026-12-13
+- Translated all four skill reference files (`references/flow-models-and-modes.md`, `references/genres-camera-and-json.md`, `references/dialogue-and-audio.md`, `references/policy-and-troubleshooting.md`) into concise English to cut context-token overhead and unify global skill readability while preserving all `[V]`/`[E]`/`[U]` provenance tags, Thai spoken-dialogue rules (`ๆ`, digits, `เอ็ด`), Thai policy/lure/coercion trigger terms, bilingual tier/header aliases, and `README.th.md`.
+- Added fixture `C44` for the English 4-tier 1-round intake prompt, updated the `MISSING_SILENT_REMINDER` warning message in `check_flow_prompt.py`, and bumped synchronized package and plugin manifests to `1.2.1`.
+
 ## 1.2.0 — 2026-12-13
 - Added selectable 4-tier **Production Grade & Realism Tiers** (`Amateur` / `มือสมัครเล่น`, `Decent` / `พอใช้ได้`, `Good` / `ดี`, `Pro` / `มืออาชีพ`) across `SKILL.md`, `references/genres-camera-and-json.md`, `references/flow-models-and-modes.md`, `agents/openai.yaml`, and READMEs, with context-aware defaults (`Decent` for Affiliate/UGC clips, `Good` for general clips, `Pro` for short films/commercials).
 - Added anti-AI realism and still-to-video continuity rules requiring matching smartphone lenses (`24mm–28mm` deep focus), real room/window light, and unretouched skin/fabric texture across `Nano Banana 2` stills and video shots in `Amateur`/`Decent` tiers without destructive quality-degrading wording.

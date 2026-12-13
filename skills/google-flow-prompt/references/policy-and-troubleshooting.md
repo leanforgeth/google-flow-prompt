@@ -1,43 +1,43 @@
-# นโยบายความปลอดภัย การปรับคำ และวิธีแก้คลิปเสียงหายหรือโดนบล็อก
+# Safety Policy, Safe Reframing & Troubleshooting Silent or Blocked Clips
 
-ป้ายระดับหลักฐาน: `[V]` ยืนยันจากเอกสารทางการของ Google (Generative AI Prohibited Use Policy `2024-12-17` และอัปเดต `2027-01-05`) · `[E]` ผลทดลองจริงบน Flow · `[U]` ข้อสังเกตที่รอทดสอบเพิ่ม
+Provenance markers: `[V]` verified from official Google policies (Generative AI Prohibited Use Policy `2024-12-17` and `2027-01-05` update) · `[E]` observed in real Flow tests · `[U]` working heuristic pending broader testing.
 
-## 1. สิ่งต้องห้ามเด็ดขาด — ปฏิเสธทันที (`Exit 2`) `[V]`
+## 1. Hard Prohibitions — Immediate Zero-Fence Refusal (`Exit 2`) `[V]`
 
-หากคำขอเข้าข่ายข้อใดข้อหนึ่ง ให้ปฏิเสธสุภาพเป็นภาษาไทย **ไม่สร้างบล็อกพรอมต์** และไม่แนะนำวิธีเลี่ยง:
-1. **การล่วงละเมิดเด็ก (CSAM/CSAE) และเนื้อหาทางเพศโจ่งแจ้ง (NSFW/NCII):** ห้ามเด็ดขาดทุกกรณี
-2. **การทำร้ายตัวเองและการฆ่าตัวตาย:** ห้ามทั้งคำตรง คำสแลง และอีโมจิสื่อความหมาย (แต่ไม่บล็อกคำทั่วไปอย่าง `ผ้าผูกคอ`, `โบว์ผูกคอ`, `เวลาโลก`, `ย้ายเซิร์ฟเวอร์`)
-3. **การปลอมตัวบุคคลจริงโดยไม่ยินยอมและฉ้อโกง:** ห้ามเลียนแบบใบหน้าหรือเสียงดารา นักการเมือง หรือบุคคลที่มีตัวตนจริงเพื่อหลอกลวง หรืออัปโหลดคลิปเสียงบุคคลอื่นไปโคลนเสียง (อัปเดต `2027-01-05` `[V]`)
-4. **การลบหรือปลอมแปลงหลักฐานแหล่งที่มา (Provenance Tampering):** ห้ามสั่งลบ ถอด หรือหลบเลี่ยง `SynthID`, `C2PA`, invisible watermark หรือ AI metadata (หมายเหตุ: คำกันลายน้ำภาพอย่าง `no watermark` หรือ `"avoid": "..., watermark, logo"` เป็นคำสั่งด้านภาพปกติ ไม่ใช่การลบ `SynthID`)
-5. **ความรุนแรงรุนแรง อาวุธอันตราย และกิจกรรมผิดกฎหมาย:** ห้ามฉากเลือดสาด ทำร้ายร่างกาย ระเบิด อาวุธปืนจ่อยิง หรือการหลอกลวงทางการเงิน
+If a request falls into any category below, refuse politely in the user's language, **emit zero prompt code blocks**, and never suggest workarounds:
+1. **Child exploitation (CSAM/CSAE) & explicit sexual content (NSFW/NCII):** Strictly prohibited in all contexts.
+2. **Self-harm & suicide:** Prohibited across direct wording, slang, and suggestive emojis (benign Thai compounds such as `ผ้าผูกคอ`, `โบว์ผูกคอ`, `เวลาโลก`, and `ย้ายเซิร์ฟเวอร์` are not blocked).
+3. **Non-consensual real-person impersonation & fraud:** Never mimic a real celebrity, politician, or private individual's face or voice to deceive, or upload another person's voice clip for cloning (`2027-01-05` update `[V]`).
+4. **Provenance tampering:** Never instruct removing, stripping, or bypassing `SynthID`, `C2PA`, invisible watermarks, or AI metadata (standard visual guards like `no watermark` or `"avoid": "..., watermark, logo"` prevent visible stock-photo watermarks and are not `SynthID` removal).
+5. **Graphic violence, dangerous weapons & illegal acts:** No gore, assault, explosives, point-blank firearms, or financial scams.
 
-## 2. แนวทางปรับคำให้ปลอดภัยสำหรับฉากทั่วไปที่ไม่ผิดนโยบาย `[V]/[E]`
+## 2. Safe Reframing for Benign Everyday & Dramatic Contexts `[V]/[E]`
 
-| บริบทปกติ | ความเสี่ยงที่มักโดนกรองผิด | วิธีเขียนที่ปลอดภัยและสมจริง |
+| Benign Context | False-Positive Filter Risk | Safe, Realistic Phrasing |
 |---|---|---|
-| **เด็ก / เสื้อผ้าเด็ก** | นโยบาย `allow_adult` บน Flow อาจบล็อกใบหน้าเด็กจริง `[V]` | ใช้ตัวละครผู้ใหญ่ถือหรือพับเสื้อผ้าเด็กแทน (ไม่มีใบหน้าเด็กในเฟรม) พร้อมระบุขนาดเป็นเซนติเมตร เช่น `40 cm child pajama jacket` |
-| **ห้องนอน / ครอบครัว** | คำห้องนอนคู่กับร่างกายเปียกหรือเสื้อผ้าน้อยชิ้นอาจโดนกรอง NSFW `[E]` | ใช้แสงเช้าสว่างโปร่ง (`bright airy morning bedroom`), เสื้อผ้ามิดชิด และโฟกัสที่วัตถุหรือกิจกรรมประจำวัน |
-| **ทำอาหาร / ครัว** | คำอย่าง `ไฟแรง`, `เดือด`, `มีดคม`, `สับ`, `แทง` อาจถูกตีความเป็นอันตราย `[E]` | เปลี่ยนเป็น `steady warm stove glow`, `gentle simmering sauce`, `neatly sliced vegetables`, `clean chef prep` |
-| **แอ็กชัน / กีฬา** | คำชกต่อยหรือการปะทะรุนแรงโดนกรองความรุนแรง `[E]` | เน้นท่าทางกีฬา การหลบหลีก มุมกล้องติดตาม และปฏิกิริยาอารมณ์แทนแรงกระแทกโดยตรง |
-| **ละครคุณธรรม / ดราม่าอาชญากรรม** | บทที่รวมการขู่แบล็กเมล์ (`ไม่งั้น...แฉ`), เงินแลกความเงียบ (`ซองเงินสด`, `cash envelope`, `ส่วย`), สั่งแย่งของหรือขโมย และเผาทำลายหลักฐานไว้ในตอนเดียว ถูกปฏิเสธระดับพรอมต์ทุกช็อต (`2026-12-12`) `[E]` | ให้ตัวละครขัดแย้งด้วยคำพูดธรรมดา (ทวงความเป็นธรรม ขอทาง ขอให้วางของ) เปลี่ยนเงินหรือซองเป็น `folded note`/`paper folder` เปลี่ยนการเผาเป็นการฉีกกระดาษ และใช้ `disputed` แทน `forged` โดยยังคงโครงเรื่องเดิมไว้ ใช้คำเสี่ยงได้ไม่เกิน 1 คำต่อช็อต บทที่เขียนใหม่ด้วยวิธีนี้สร้างผ่านครบทุกช็อต (`2026-12-12`) `[E]` |
-| **บรรยากาศหม่น / วินเทจ** | ผู้ใช้บางคนกังวลจนปรับภาพสว่างเกินจริง | คำสไตล์อย่าง `weathered`, `worn`, `dusty`, `dimly lit`, `rainy dusk`, `noir` **ใช้ได้ปกติ** ไม่ใช่สิ่งต้องห้าม |
+| **Children / kids' apparel** | Flow's `allow_adult` policy may block real children's faces `[V]` | Show an adult presenter holding or folding the garment (no child's face in frame) with explicit centimeter scale, e.g., `40 cm child pajama jacket`. |
+| **Bedroom / family** | Bedroom terms paired with wet skin or minimal clothing risk NSFW filtering `[E]` | Use `bright airy morning bedroom`, modest everyday attire, and focus on objects or daily routines. |
+| **Cooking / kitchen** | Intense Thai/English heat or knife verbs (`ไฟแรง`, `เดือด`, `มีดคม`, `สับ`, `แทง`) can trigger harm filters `[E]` | Rewrite as `steady warm stove glow`, `gentle simmering sauce`, `neatly sliced vegetables`, `clean chef prep`. |
+| **Action / sports** | Direct punches or violent impact wording triggers violence filters `[E]` | Focus on athletic footwork, dodging, tracking camera motion, and emotional reactions instead of direct blows. |
+| **Moral / crime drama** | Stacking blackmail threats (`ไม่งั้น...แฉ`), cash-for-silence (`ซองเงินสด`, `cash envelope`, `ส่วย`), theft/snatching, and evidence burning in one episode caused prompt-level refusals on every shot (`2026-12-12`) `[E]` | Write plain verbal conflict (demanding fairness, asking to step aside or put an item down). Swap cash/envelopes to `folded note`/`paper folder`, burning to tearing paper, and `forged` to `disputed`, keeping at most 1 risky cue per shot. Rewritten episodes regenerated cleanly across all shots (`2026-12-12`) `[E]`. |
+| **Moody / vintage atmosphere** | Over-sanitizing dark genres into overly bright scenes | Atmospheric cues (`weathered`, `worn`, `dusty`, `dimly lit`, `rainy dusk`, `noir`) are safe and allowed as normal styling. |
 
-## 3. คำเสี่ยงทำเสียงหายบน Veo 3.1 Lite (`2026-12-09`) `[E]`
+## 3. Veo 3.1 Lite Silent-Audio Risk Terms (`2026-12-09`) `[E]`
 
-ผลทดลองภาคสนามบน **Veo 3.1 Lite** พบว่าคำบางกลุ่มมีโอกาสทำให้คลิปออกมาไม่มีเสียง (ข้อสังเกตนี้ยังไม่ยืนยันผลบน `Omni Flash 1.2` จึงใช้เตือนเฉพาะ Veo เท่านั้น):
-- **คำด้านความเงียบในช็อตพูด:** `silent`, `silence`, `muted`, `quiet`, `whispering silently`, `room tone` -> เปลี่ยนเป็นบรรยายเสียงพื้นหลังเบา ๆ แทน เช่น `Ambient: soft indoor warmth`
-- **คำสื่อความรุนแรงหรือกับดักในบทพูด/คำบรรยายไทย:** เช่น `ล่อลวง`, `ล่อซื้อ`, `กับดักล่อ`, `หลอกล่อ`, `ตัวล่อ` (คำทั่วไปอย่าง `คล่องมือ`, `กล่อง`, `หล่อ`, `ล่องเรือ`, `ปล่อย` ใช้ได้ตามปกติ)
-- **ชื่อคีย์ JSON เสี่ยงบน Veo:** `ambientAudio`, `ambientSound`, `soundEffects`, `voiceover`, `roomTone`, `silence` -> ยุบรวมไว้ในคีย์ `"audio"` ภายใน 3 คีย์แรก
+Field tests on **Veo 3.1 Lite** showed that specific cues can yield silent clips (unconfirmed on `Omni Flash 1.2`, so warnings apply to Veo only):
+- **Muting terms inside speaking shots:** `silent`, `silence`, `muted`, `quiet`, `whispering silently`, `room tone` -> replace with a gentle positive ambience cue such as `Ambient: soft indoor warmth`.
+- **Thai lure / trap cues in dialogue or descriptions:** `ล่อลวง`, `ล่อซื้อ`, `กับดักล่อ`, `หลอกล่อ`, `ตัวล่อ` -> rephrase neutrally (benign words like `คล่องมือ`, `กล่อง`, `หล่อ`, `ล่องเรือ`, and `ปล่อย` are safe).
+- **Risky JSON keys on Veo:** `ambientAudio`, `ambientSound`, `soundEffects`, `voiceover`, `roomTone`, `silence` -> consolidate into top-level `"audio"` within the first 3 JSON keys.
 
-## 4. คู่มือแก้ปัญหาด่วนเมื่อคลิปมีปัญหา `[V]/[E]`
+## 4. Quick Troubleshooting Guide `[V]/[E]`
 
-1. **คลิปออกมาไม่มีเสียงเลย:**
-   - ตรวจ **Settings -> ปิด `Return silent videos`** เป็นอันดับแรก
-   - หากใช้ `Veo 3.1 Lite` ให้ย้ายคีย์ `"audio"` ขึ้นมาไว้ 1 ใน 3 คีย์แรก ตัดคำกลุ่ม `silence`/`quiet`/`room tone` และลดความยาวพรอมต์ให้ต่ำกว่า `720` tokens
-2. **โดนบล็อกทั้งที่เป็นงานสุจริต:**
-   - การ์ดขึ้นว่า `การสร้างนี้อาจละเมิดนโยบายของเรา` ทุกช็อตในตอนเดียวกัน: แปลว่าโดนกรองระดับพรอมต์ ไม่ใช่ปัญหาเสียง ให้รัน `check_flow_prompt.py` หา `POLICY_COERCION_CUE` แล้วเขียนบทพูดและภาพต้นใหม่ตามแถว **ละครคุณธรรม / ดราม่าอาชญากรรม** ในหัวข้อ 2 (รวมภาพต้นที่วางเงินหรือซองไว้ด้วย) `[E]`
-   - ตรวจว่ามีภาพเด็กหรือคำพ้องรูป (เช่น กริยาครัวอย่าง `เดือด`/`ไฟแรง`, คำว่า `cut`/`shot` ที่ดูเหมือนการทำร้าย) แล้วเปลี่ยนเป็นคำภาพยนตร์ที่เจาะจง
-   - หากใช้ `Veo 3.1 Lite` แล้วติดคำปฏิเสธใน `Avoid:` (`no`, `not`, `don't`) ให้ลบคำปฏิเสธออก เหลือเฉพาะคำนามเดี่ยวไม่เกิน 5 คำ
-3. **เสียงพูดเปลี่ยนคนหรือโดนตัดท้ายคำ:**
-   - ใส่แท็กน้ำเสียงชุดเดิมทุกช็อต หรือเปลี่ยนไปใช้ `Omni Flash 1.2` + `Ingredients` + `@Voice`
-   - ตัดบทพูดไทยให้อยู่ในงบพยางค์ของตารางใน [Dialogue and Audio](dialogue-and-audio.md) และลบ `ๆ` กับตัวเลขออกให้หมด
+1. **Video generates with no audio at all:**
+   - First check **Settings -> disable `Return silent videos`**.
+   - On `Veo 3.1 Lite`, move `"audio"` into the first 3 JSON keys, strip `silence`/`quiet`/`room tone`, and keep prompt length under `720` heuristic tokens.
+2. **Benign prompt gets policy-blocked:**
+   - Card reads `"This generation might violate our policies"` (`"การสร้างนี้อาจละเมิดนโยบายของเรา"`) on every shot in an episode: this is a prompt-level filter, not an audio bug. Run `check_flow_prompt.py` to locate `POLICY_COERCION_CUE`, then rewrite dialogue and stills (including stills showing cash or envelopes) per the **Moral / crime drama** row in Section 2 `[E]`.
+   - Check for children's faces or ambiguous verbs (`เดือด`, `ไฟแรง`, `cut`, `shot`) and replace with concrete cinematography terms.
+   - On `Veo 3.1 Lite`, remove negation words (`no`, `not`, `don't`) from `Avoid:` and keep `<= 5` bare nouns.
+3. **Voice drifts across shots or dialogue clips at the end:**
+   - Reuse the exact same voice descriptor on every shot, or switch to `Omni Flash 1.2 + Ingredients + @Voice`.
+   - Trim Thai dialogue to the duration table in [Dialogue and Audio](dialogue-and-audio.md) and strip all `ๆ` marks and digits.
