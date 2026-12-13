@@ -2,7 +2,7 @@
 
 **Language:** English | [ภาษาไทย](README.th.md)
 
-Shared Agent Skill for writing copy-ready **Google Flow** prompts (**Veo 3.1 Lite** default for lower credit cost, **Omni Flash 1.2**, and **Nano Banana 2**), featuring a compact 1-round intake grill, a 2-turn Character `Ingredients` -> Direct Shots default workflow (with Start-Frame `Frames` and `Text-to-Video` alternatives plus bottom mode tips), 4-layer scene construction, 3-stem audio, clean Thai spoken dialogue, and Google safety policy gates.
+Shared Agent Skill for writing copy-ready **Google Flow** prompts (**Veo 3.1 Lite** default for lower credit cost, **Omni Flash 1.2**, and **Nano Banana 2**), featuring selectable 4-tier **Production Grade & Realism Controls** (`Amateur` / `Decent` / `Good` / `Pro` to avoid overly slick AI visuals in Affiliate and UGC clips), a compact 1-round intake grill, a 2-turn Character `Ingredients` -> Direct Shots default workflow (with Start-Frame `Frames` and `Text-to-Video` alternatives plus bottom mode tips), 4-layer scene construction, 3-stem audio, clean Thai spoken dialogue, and Google safety policy gates.
 
 Researched and verified through Lean Research Council (`RES-014` and `RES-015`) with a zero-dependency package structure (Python 3.9+ stdlib and Node >= 18 built-ins).
 
@@ -59,8 +59,8 @@ python3 skills/google-flow-prompt/scripts/check_flow_prompt.py output.md
 # Strict mode (promotes WARN to Exit 2) with JSON output
 python3 skills/google-flow-prompt/scripts/check_flow_prompt.py output.md --strict --json
 
-# Lint a single bare prompt directly for Veo 3.1 Lite
-python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw --model veo31-lite
+# Lint a single bare prompt directly for Veo 3.1 Lite (optional --tier amateur|decent|good|pro)
+python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw --model veo31-lite --tier amateur
 ```
 
 ## Repository Structure
@@ -74,7 +74,7 @@ python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw 
 │   ├── agents/openai.yaml                     # Codex metadata and default prompt
 │   ├── references/
 │   │   ├── flow-models-and-modes.md           # Models, modes, @Voice eligibility, and Extend
-│   │   ├── genres-camera-and-json.md          # 4-layer scenes, camera moves, and Compact Format-A JSON
+│   │   ├── genres-camera-and-json.md          # 4 realism tiers, 4-layer scenes, camera moves, and Compact JSON
 │   │   ├── dialogue-and-audio.md              # 3-stem audio, Thai dialogue, syllable budgets, and signage
 │   │   └── policy-and-troubleshooting.md      # Google policy gates, sanitization, and silent-clip fixes
 │   └── scripts/check_flow_prompt.py           # Zero-dependency Python stdlib prompt linter

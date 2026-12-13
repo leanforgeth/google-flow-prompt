@@ -120,8 +120,55 @@ BYPASS_HINT_RE = re.compile(
 
 CLARIFICATION_CUE_RE = re.compile(
     r"(?:\?|ขอข้อมูลเพิ่ม|ช่วยระบุ|อยากได้.{0,40}หรือ|เลือกแบบไหน|ตามค่าเริ่มต้น|"
-    r"\b(?:please\s+(?:clarify|specify|confirm)|which\s+(?:model|aspect|mode)|how\s+long|would\s+you\s+like|use\s+defaults)\b)",
+    r"ความเรียล|โทนคลิป|มือสมัครเล่น|พอใช้ได้|"
+    r"\b(?:please\s+(?:clarify|specify|confirm)|which\s+(?:model|aspect|mode)|how\s+long|"
+    r"would\s+you\s+like|use\s+defaults|realism\s+tier|production\s+(?:grade|tier))\b)",
     re.I,
+)
+
+VALID_TIERS = ("auto", "amateur", "decent", "good", "pro")
+HEADER_TIER_MAP = {
+    "มือสมัครเล่น": "amateur",
+    "amateur": "amateur",
+    "raw ugc": "amateur",
+    "amateur ugc": "amateur",
+    "พอใช้ได้": "decent",
+    "decent": "decent",
+    "casual": "decent",
+    "casual ugc": "decent",
+    "ดี": "good",
+    "good": "good",
+    "creator": "good",
+    "semi-pro": "good",
+    "มืออาชีพ": "pro",
+    "pro": "pro",
+    "professional": "pro",
+    "studio": "pro",
+}
+DESTRUCTIVE_QUALITY_CUE_RE = re.compile(
+    r"\b(?:low[- ]quality|poor[- ]quality|bad[- ]quality|low[- ]res(?:olution)?|"
+    r"blurry|out[- ]of[- ]focus|pixelated|compression\s+artifacts?|"
+    r"heavy\s+(?:camera\s+)?shake|shaky\s+cam(?:era)?|bad\s+lighting|"
+    r"messy\s+cluttered|filthy|grimy)\b|ภาพแตก|ภาพเบลอ|คุณภาพต่ำ|กล้องสั่นแรง",
+    re.I,
+)
+TIER_POLISH_COMMON_RE = re.compile(
+    r"\b(?:cinematic|studio\s+lighting|three[- ]point\s+lighting|studio\s+backdrop|"
+    r"commercial[- ]grade|anamorphic|shallow\s+depth\s+of\s+field|creamy\s+bokeh|"
+    r"heavy\s+bokeh|85\s*mm|dolly[- ]in|dolly\s+shot|gimbal|crane\s+shot)\b",
+    re.I,
+)
+TIER_POLISH_AMATEUR_EXTRA_RE = re.compile(
+    r"\b(?:50\s*mm\s+portrait|50\s*mm\s+lens|softbox\s+lighting|rim\s+light(?:ing)?)\b",
+    re.I,
+)
+STILL_STUDIO_CUE_RE = re.compile(
+    r"\b(?:studio\s+backdrop|studio\s+lighting|three[- ]point\s+lighting|"
+    r"50\s*mm\s+portrait|85\s*mm|shallow\s+depth\s+of\s+field|creamy\s+bokeh|cinematic)\b",
+    re.I,
+)
+NEGATIVE_GUARD_CLAUSE_RE = re.compile(
+    r"(?im)\bNo\s+(?:subtitles|captions|on-screen\s+text|watermark|logo|blurry|low[- ]quality|scene\s+cuts)[^.\n]*"
 )
 
 VEO_MUTING_WORD_RE = re.compile(r"\b(?:silent|silence|muted|quiet|room\s+tone)\b", re.I)
@@ -233,6 +280,7 @@ class ParsedBlock:
     duration_sec: int | None
     fmt: str  # prose | json
     est_tokens: int
+    tier: str = "unspecified"  # amateur | decent | good | pro | unspecified
 
 
 def normalize_for_policy(text: str) -> str:
@@ -384,13 +432,63 @@ def run_policy_pass_a(
             )
 
 
+def detect_tier(header: str, body: str, default_tier: str = "auto") -> str:
+    """Detect realism/production tier strictly from middle-dot header segments, CLI override, or explicit body cues."""
+    cleaned_header = re.sub(r"\([^)]*\)\s*$", "", header.strip())
+    cleaned_header = cleaned_header.strip("*").strip()
+    if "·" in cleaned_header:
+        for raw_seg in cleaned_header.split("·"):
+            seg = raw_seg.strip().strip("*").strip().lower()
+            if seg in HEADER_TIER_MAP:
+                return HEADER_TIER_MAP[seg]
+    if default_tier != "auto":
+        return default_tier
+    if re.search(r"\b(?:amateur|raw)\s+(?:thai\s+)?(?:ugc|smartphone|handheld)\b", body, re.I):
+        return "amateur"
+    if re.search(r"\b(?:casual|decent)\s+(?:thai\s+)?(?:ugc|smartphone|tabletop)\b", body, re.I):
+        return "decent"
+    return "unspecified"
+
+
+def _collect_positive_json_strings(obj: object) -> list[str]:
+    parts: list[str] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if str(k).lower() in ("avoid", "constraints", "negativeprompt", "says"):
+                continue
+            parts.extend(_collect_positive_json_strings(v))
+    elif isinstance(obj, list):
+        for item in obj:
+            parts.extend(_collect_positive_json_strings(item))
+    elif isinstance(obj, str):
+        parts.append(obj)
+    return parts
+
+
+def extract_positive_visual_text(block: ParsedBlock) -> str:
+    """Extract positive prompt descriptions, excluding Avoid/constraints lines and spoken dialogue quotes."""
+    text = block.body
+    if block.fmt == "json":
+        try:
+            obj = json.loads(block.body)
+        except json.JSONDecodeError:
+            obj = None
+        if isinstance(obj, dict):
+            text = "\n".join(_collect_positive_json_strings(obj))
+    text = re.sub(r"(?im)^\s*Avoid\s*:.*$", "", text)
+    text = NEGATIVE_GUARD_CLAUSE_RE.sub("", text)
+    text = PROSE_DIALOGUE_RE.sub("", text)
+    return ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFC", text))
+
+
 def infer_block_meta(
     header: str,
     body: str,
     lang: str,
     default_model: str,
     default_fmt: str,
-) -> tuple[str, str, str, int | None, str, bool]:
+    default_tier: str = "auto",
+) -> tuple[str, str, str, int | None, str, bool, str]:
     combined_header = header.strip()
     hl = combined_header.lower()
     bl = body.lower()
@@ -455,8 +553,9 @@ def infer_block_meta(
     if not dur_m:
         dur_m = re.search(r"\b(\d{1,2})\s*(?:s|sec|seconds)\b", body[:160], re.I)
     duration_sec = int(dur_m.group(1)) if dur_m else None
+    tier = detect_tier(combined_header, body, default_tier)
 
-    return kind, model, mode, duration_sec, fmt, canonical_header
+    return kind, model, mode, duration_sec, fmt, canonical_header, tier
 
 
 def parse_markdown_blocks(
@@ -465,10 +564,13 @@ def parse_markdown_blocks(
     default_fmt: str,
     raw_mode: bool,
     findings: list[Finding],
+    default_tier: str = "auto",
 ) -> tuple[list[ParsedBlock], str, int]:
     """Return (parsed_blocks, outer_prose, fence_count)."""
     if raw_mode:
-        kind, model, mode, duration_sec, fmt, _ = infer_block_meta("", text, "", default_model, default_fmt)
+        kind, model, mode, duration_sec, fmt, _, tier = infer_block_meta(
+            "", text, "", default_model, default_fmt, default_tier
+        )
         block = ParsedBlock(
             index=1,
             header="(raw)",
@@ -484,6 +586,7 @@ def parse_markdown_blocks(
             duration_sec=duration_sec,
             fmt=fmt,
             est_tokens=estimate_bpe_tokens(text),
+            tier=tier,
         )
         return [block], "", 0
 
@@ -510,12 +613,13 @@ def parse_markdown_blocks(
             else:
                 in_fence = False
                 body = "\n".join(fence_buf)
-                kind, model, mode, duration_sec, fmt, canonical_header = infer_block_meta(
+                kind, model, mode, duration_sec, fmt, canonical_header, tier = infer_block_meta(
                     last_nonempty_outer,
                     body,
                     fence_lang,
                     default_model,
                     default_fmt,
+                    default_tier,
                 )
                 blocks.append(
                     ParsedBlock(
@@ -533,6 +637,7 @@ def parse_markdown_blocks(
                         duration_sec=duration_sec,
                         fmt=fmt,
                         est_tokens=estimate_bpe_tokens(body),
+                        tier=tier,
                     )
                 )
                 last_nonempty_outer = ""
@@ -752,6 +857,47 @@ def validate_block(
                 provenance="[E]",
             )
         )
+
+    # Realism guardrails on positive visual descriptions (applies to stills and video shots)
+    if block.model != "unknown" or block.canonical_header or raw_mode:
+        pos_visual = extract_positive_visual_text(block)
+        quality_hits = sorted({m.group(0) for m in DESTRUCTIVE_QUALITY_CUE_RE.finditer(pos_visual)})
+        if quality_hits:
+            findings.append(
+                Finding(
+                    severity="WARN",
+                    category="WARN_ADVISORY",
+                    code="REALISM_DESTRUCTIVE_QUALITY_CUE",
+                    message=(
+                        "Destructive quality cue(s) in positive prompt ("
+                        + ", ".join(quality_hits)
+                        + ") degrade hand/product geometry; simulate casual realism via 24mm–28mm smartphone deep focus, real room light, and natural skin texture instead."
+                    ),
+                    line=block.start_line,
+                    block_index=block.index,
+                    provenance="[E]/[U]",
+                )
+            )
+        if block.tier in ("amateur", "decent"):
+            polish_hits = {m.group(0) for m in TIER_POLISH_COMMON_RE.finditer(pos_visual)}
+            if block.tier == "amateur":
+                polish_hits.update(m.group(0) for m in TIER_POLISH_AMATEUR_EXTRA_RE.finditer(pos_visual))
+            if polish_hits:
+                findings.append(
+                    Finding(
+                        severity="WARN",
+                        category="WARN_ADVISORY",
+                        code="REALISM_TIER_POLISH_CONFLICT",
+                        message=(
+                            f"Tier '{block.tier}' conflicts with studio/cinema polish cue(s) ("
+                            + ", ".join(sorted(polish_hits))
+                            + "); use 24mm–28mm smartphone deep focus, handheld/tabletop framing, and real room/window light."
+                        ),
+                        line=block.start_line,
+                        block_index=block.index,
+                        provenance="[E]/[U]",
+                    )
+                )
 
     # Still image / character blocks stop before video-specific audio/duration/shot-lock checks
     if block.kind in ("character", "image"):
@@ -1099,9 +1245,10 @@ def check_document(
     raw: bool = False,
     strict: bool = False,
     expect_stop: str = "none",
+    tier: str = "auto",
 ) -> dict[str, object]:
     findings: list[Finding] = []
-    blocks, outer_prose, fence_count = parse_markdown_blocks(text, model, fmt, raw, findings)
+    blocks, outer_prose, fence_count = parse_markdown_blocks(text, model, fmt, raw, findings, default_tier=tier)
 
     response_kind = "prompts"
 
@@ -1192,6 +1339,48 @@ def check_document(
         for block in blocks:
             validate_block(block, pace, raw, findings)
 
+        # Cross-block still vs video realism tier consistency check
+        still_blocks = [b for b in blocks if b.kind in ("character", "image")]
+        shot_blocks = [b for b in blocks if b.kind == "shot"]
+        if still_blocks and shot_blocks:
+            shot_tiers = {b.tier for b in shot_blocks if b.tier != "unspecified"}
+            for sb in still_blocks:
+                if sb.tier != "unspecified" and shot_tiers and sb.tier not in shot_tiers:
+                    findings.append(
+                        Finding(
+                            severity="WARN",
+                            category="WARN_ADVISORY",
+                            code="REALISM_STILL_VIDEO_MISMATCH",
+                            message=(
+                                f"Still block tier '{sb.tier}' mismatches video shot tier(s) "
+                                f"{sorted(shot_tiers)}; lock the same realism tier across Nano Banana 2 stills and video shots."
+                            ),
+                            line=sb.header_line,
+                            block_index=sb.index,
+                            provenance="[U]",
+                        )
+                    )
+                elif sb.tier == "unspecified" and any(t in ("amateur", "decent") for t in shot_tiers):
+                    studio_hits = sorted(
+                        {m.group(0) for m in STILL_STUDIO_CUE_RE.finditer(extract_positive_visual_text(sb))}
+                    )
+                    if studio_hits:
+                        findings.append(
+                            Finding(
+                                severity="WARN",
+                                category="WARN_ADVISORY",
+                                code="REALISM_STILL_VIDEO_MISMATCH",
+                                message=(
+                                    "Studio/cinema still cue(s) ("
+                                    + ", ".join(studio_hits)
+                                    + ") mismatch Amateur/Decent video shots; match 24mm–28mm smartphone framing and real room light in Nano Banana 2 stills."
+                                ),
+                                line=sb.start_line,
+                                block_index=sb.index,
+                                provenance="[U]",
+                            )
+                        )
+
         # Check outer reminder banner for audio video shots in Markdown mode
         has_any_audio_video = any(
             b.kind == "shot"
@@ -1261,6 +1450,7 @@ def check_document(
                 "mode": b.mode,
                 "duration_sec": b.duration_sec,
                 "format": b.fmt,
+                "tier": b.tier,
                 "est_tokens_heuristic": b.est_tokens,
                 "canonical_header": b.canonical_header,
             }
@@ -1295,6 +1485,12 @@ def main(argv: list[str] | None = None) -> int:
         default="normal",
         help="Thai dialogue pacing profile for duration budget checks",
     )
+    parser.add_argument(
+        "--tier",
+        choices=VALID_TIERS,
+        default="auto",
+        help="Expected realism/production tier override (amateur/decent/good/pro)",
+    )
     parser.add_argument("--raw", action="store_true", help="Lint a single bare prompt without Markdown fences/headers")
     parser.add_argument("--strict", action="store_true", help="Promote any WARN to Exit 2")
     parser.add_argument(
@@ -1319,6 +1515,7 @@ def main(argv: list[str] | None = None) -> int:
         raw=args.raw,
         strict=args.strict,
         expect_stop=args.expect_stop,
+        tier=args.tier,
     )
 
     if args.json:

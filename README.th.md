@@ -2,7 +2,7 @@
 
 **ภาษา:** [English](README.md) | ภาษาไทย
 
-Agent Skill กลางสำหรับเขียนพรอมต์พร้อมวางบน **Google Flow** (ค่าเริ่มต้น **Veo 3.1 Lite** ประหยัดเครดิต พร้อมรองรับ **Omni Flash 1.2** และ **Nano Banana 2**) มาพร้อมรอบคำถามคัดกรองสั้น 1 รอบ โหมดหลักแนบตัวละคร 2 รอบ (`Ingredients` ไม่ต้องสร้างภาพต้นทุกช็อต ควบคู่ทางเลือกโหมดภาพต้น `Frames` และ `Text-to-Video` พร้อม `Tip` ท้ายคำตอบ) การคุมฉาก 4 ชั้น มุมกล้อง เสียง 3 ชั้น บทพูดภาษาไทยที่สะอาด และนโยบายความปลอดภัยของ Google
+Agent Skill กลางสำหรับเขียนพรอมต์พร้อมวางบน **Google Flow** (ค่าเริ่มต้น **Veo 3.1 Lite** ประหยัดเครดิต พร้อมรองรับ **Omni Flash 1.2** และ **Nano Banana 2**) เลือกระดับเกรดงานถ่ายและความเรียลได้ 4 ระดับ (`มือสมัครเล่น` / `พอใช้ได้` / `ดี` / `มืออาชีพ` เพื่อให้คลิป Affiliate หรือรีวิวป้ายยาดูสมจริงไม่หลอกตาแบบ AI) มาพร้อมรอบคำถามคัดกรองสั้น 1 รอบ โหมดหลักแนบตัวละคร 2 รอบ (`Ingredients` ไม่ต้องสร้างภาพต้นทุกช็อต ควบคู่ทางเลือกโหมดภาพต้น `Frames` และ `Text-to-Video` พร้อม `Tip` ท้ายคำตอบ) ฉาก 4 ชั้น มุมกล้อง เสียง 3 ชั้น บทพูดภาษาไทยที่สะอาด และนโยบายความปลอดภัยของ Google
 
 พัฒนาและผ่านการทวนสอบจาก Lean Research Council (`RES-014` และ `RES-015`) โดยใช้โครงสร้างแพ็กเกจแบบ zero-dependency (Python 3.9+ stdlib และ Node >= 18 built-in)
 
@@ -59,8 +59,8 @@ python3 skills/google-flow-prompt/scripts/check_flow_prompt.py output.md
 # โหมดเคร่งครัด (เลื่อน WARN เป็น Exit 2) และส่งออก JSON
 python3 skills/google-flow-prompt/scripts/check_flow_prompt.py output.md --strict --json
 
-# ตรวจพรอมต์เดี่ยวที่คัดลอกมาวางตรง ๆ บน Veo 3.1 Lite
-python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw --model veo31-lite
+# ตรวจพรอมต์เดี่ยวที่คัดลอกมาวางตรง ๆ บน Veo 3.1 Lite (ระบุ --tier amateur|decent|good|pro เพิ่มได้)
+python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw --model veo31-lite --tier amateur
 ```
 
 ## โครงสร้างคลัง
@@ -74,7 +74,7 @@ python3 skills/google-flow-prompt/scripts/check_flow_prompt.py prompt.txt --raw 
 │   ├── agents/openai.yaml                     # ค่าตั้งต้นสำหรับ Codex
 │   ├── references/
 │   │   ├── flow-models-and-modes.md           # รุ่นโมเดล โหมด สิทธิ์ @Voice และ Extend
-│   │   ├── genres-camera-and-json.md          # ฉาก 4 ชั้น กล้อง และ Compact Format-A JSON
+│   │   ├── genres-camera-and-json.md          # ระดับความเรียล 4 เกรด ฉาก 4 ชั้น กล้อง และ Compact Format-A JSON
 │   │   ├── dialogue-and-audio.md              # เสียง 3 ชั้น บทพูดไทย งบพยางค์ และป้ายข้อความ
 │   │   └── policy-and-troubleshooting.md      # นโยบาย Google การปรับคำ และแก้คลิปเสียงหาย
 │   └── scripts/check_flow_prompt.py           # ตัวตรวจพรอมต์แบบ Python stdlib ล้วน

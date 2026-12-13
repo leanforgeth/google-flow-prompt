@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-13
+- Added selectable 4-tier **Production Grade & Realism Tiers** (`Amateur` / `มือสมัครเล่น`, `Decent` / `พอใช้ได้`, `Good` / `ดี`, `Pro` / `มืออาชีพ`) across `SKILL.md`, `references/genres-camera-and-json.md`, `references/flow-models-and-modes.md`, `agents/openai.yaml`, and READMEs, with context-aware defaults (`Decent` for Affiliate/UGC clips, `Good` for general clips, `Pro` for short films/commercials).
+- Added anti-AI realism and still-to-video continuity rules requiring matching smartphone lenses (`24mm–28mm` deep focus), real room/window light, and unretouched skin/fabric texture across `Nano Banana 2` stills and video shots in `Amateur`/`Decent` tiers without destructive quality-degrading wording.
+- Enhanced `skills/google-flow-prompt/scripts/check_flow_prompt.py` with `--tier {auto,amateur,decent,good,pro}`, middle-dot header tier parsing, and three advisory warnings (`REALISM_DESTRUCTIVE_QUALITY_CUE`, `REALISM_TIER_POLISH_CONFLICT`, `REALISM_STILL_VIDEO_MISMATCH`), plus fixtures `C39`–`C43` and unit tests.
+- Bumped synchronized package and plugin manifests to `1.2.0`.
+
 ## 1.1.1 — 2026-12-12
 - Added the `POLICY_COERCION_CUE` advisory WARN to `skills/google-flow-prompt/scripts/check_flow_prompt.py`. It flags money-for-silence, threat, and theft or evidence-destruction cues in Thai and English inside every Flow prompt block (synopsis and caption blocks are skipped) after a crime-drama episode that stacked them was refused on every shot.
 - Added a **Conflict without coercion** writing rule to `SKILL.md` Step 3 and a crime-drama row plus a "might violate our policies" fix to `references/policy-and-troubleshooting.md`.

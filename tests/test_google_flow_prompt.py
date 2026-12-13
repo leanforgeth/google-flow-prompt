@@ -36,6 +36,7 @@ class TestCheckFlowPromptFixtures(unittest.TestCase):
                     raw=case.get("raw", False),
                     strict=case.get("strict", False),
                     expect_stop=case.get("expect_stop", "none"),
+                    tier=case.get("tier", "auto"),
                 )
                 self.assertEqual(
                     res["exit_code"],
@@ -128,6 +129,66 @@ class TestEstimatorsAndEdgeCases(unittest.TestCase):
         proc_strict = subprocess.run(
             [sys.executable, str(SCRIPTS_DIR / "check_flow_prompt.py"), "-", "--strict"],
             input=sample,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc_strict.returncode, 2)
+
+    def test_realism_tier_parsing_and_guardrails(self) -> None:
+        # Nano Banana Pro must not falsely parse as tier="pro"; Thai "วิดีโอ" must not parse as tier="good"
+        nbp_doc = (
+            "**ภาพต้นวิดีโอ · Nano Banana Pro · Still · 9:16**\n"
+            "```text\n"
+            "28-year-old Thai woman standing at a wooden desk in warm daylight, 26mm smartphone lens.\n"
+            "```\n"
+        )
+        res_nbp = checker.check_document(nbp_doc)
+        self.assertEqual(res_nbp["blocks"][0]["tier"], "unspecified")
+        self.assertIn("DEPRECATED_NANO_BANANA_PRO", {f["code"] for f in res_nbp["findings"]})
+
+        # Destructive quality words inside Avoid: must never false-trigger REALISM_DESTRUCTIVE_QUALITY_CUE
+        avoid_blurry_doc = (
+            "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n"
+            "**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)\n"
+            "```text\n"
+            "Subject & Action: Attached Character 1 lifting a 14 cm tumbler with a casual smile.\n"
+            "Scene & Light: Tidy everyday wooden home desk with mixed overhead LED and window light.\n"
+            "Camera: Slightly off-center 26mm smartphone handheld shot, deep focus, natural handheld micro-sway.\n"
+            "Audio: Friendly 28-year-old Thai woman voice says: \"แก้วใบนี้จับถนัดมือดีมากเลยค่ะ\" SFX: soft tap. Ambient: indoor air.\n"
+            "Avoid: subtitles, captions, blurry, watermark, logo\n"
+            "```\n"
+        )
+        res_avoid = checker.check_document(avoid_blurry_doc, strict=True)
+        self.assertEqual(res_avoid["exit_code"], 0, res_avoid["findings"])
+        self.assertEqual(res_avoid["blocks"][0]["tier"], "amateur")
+
+        # CLI --tier amateur flags studio/cinema polish with Exit 1 (Exit 2 under --strict)
+        polished_shot = (
+            "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n"
+            "**ช็อต 1 · Veo 3.1 Lite · Ingredients · 9:16 · 8s** (แนบ: ตัวละคร 1)\n"
+            "```text\n"
+            "Subject & Action: Attached Character 1 presenting a 14 cm tumbler smoothly.\n"
+            "Scene & Light: Clean studio lighting with three-point lighting setup.\n"
+            "Camera: 50mm lens, shallow depth of field, slow dolly-in.\n"
+            "Audio: Warm Thai woman voice says: \"แก้วใบนี้ดีมากเลยค่ะ\" SFX: soft tap. Ambient: indoor air.\n"
+            "Avoid: subtitles, captions, on-screen text, watermark, logo\n"
+            "```\n"
+        )
+        proc_warn = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "check_flow_prompt.py"), "-", "--tier", "amateur", "--json"],
+            input=polished_shot,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc_warn.returncode, 1)
+        payload = json.loads(proc_warn.stdout)
+        self.assertIn("REALISM_TIER_POLISH_CONFLICT", {f["code"] for f in payload["findings"]})
+
+        proc_strict = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "check_flow_prompt.py"), "-", "--tier", "amateur", "--strict"],
+            input=polished_shot,
             text=True,
             capture_output=True,
             check=False,

@@ -29,7 +29,44 @@
 | สารคดี / สถาปัตยกรรม | Wide establishing `24mm`, deep focus | `slow lateral pan left to right` |
 | แอ็กชัน / กีฬา | Low-angle medium wide `24mm–35mm` | `smooth tracking shot alongside subject` |
 
-## 4. โครงสร้าง Compact Format-A JSON (ใช้เมื่อผู้ใช้ขอเท่านั้น) `[E]`
+## 4. ระดับเกรดงานถ่ายและความเรียล 4 ระดับ (Production & Realism Tiers) `[E]/[U]`
+
+เลือกความเรียลให้ตรงงานเพื่อไม่ให้คลิปดูเป็นโฆษณาจัดเต็มหรือดูเป็น AI เกินจริง (โดยเฉพาะงาน Affiliate และรีวิวป้ายยาที่คนดูเชื่อถือคลิปถ่ายเองจากมือถือมากกว่า):
+
+| ระดับ | งานที่เหมาะและค่าเริ่มต้น | กล้อง เลนส์ และการขยับ | แสงและฉาก | ภาพนิ่ง (`Nano Banana 2`) ผิวคน และเสียงไมค์ |
+|---|---|---|---|---|
+| **มือสมัครเล่น** (`Amateur`) | คลิปป้ายยา Affiliate เน้นเรียลสุด รีวิวจากคนใช้จริง ถ่ายสดหน้าร้าน | เลนส์มือถือมุมกว้าง `24mm–26mm` ชัดลึกทั้งภาพ เฟรมเยื้องศูนย์เล็กน้อย (`slightly off-center handheld smartphone framing`) มือขยับเบา ๆ (`natural handheld micro-sway`) | ไฟเพดานห้องหรือแสงหน้าต่างตามสภาพจริง (`overhead LED ceiling light`, `mixed bulb and window daylight`) มีเงาตกกระทบ โต๊ะหรือห้องใช้งานจริงที่มีของประจำวันวางพอดี 1–2 ชิ้น | ภาพต้นต้องใช้เลนส์มือถือ `24mm–26mm` ชัดลึกในห้องจริง ผิวจริงเห็นรูขุมขน ไรผม รอยยับเสื้อ (`visible pores, subtle facial asymmetry, natural fabric creases`) เสียงเข้าไมค์มือถือพร้อมเสียงบรรยากาศห้องจริง |
+| **พอใช้ได้** (`Decent`) | **ค่าเริ่มต้นงาน Affiliate / UGC / ขายของทั่วไป** คนขายตั้งมือถือพิงของหรือใช้ขาตั้งเล็กถ่ายเอง | เลนส์มือถือ `26mm–28mm` ตั้งนิ่งบนขาตั้งโต๊ะ มุมตรงระดับสายตาหรือก้ม 45 องศา กล้องนิ่งหรือแพนเบา ๆ | หันหน้าหาแสงหน้าต่างหรือเปิดไฟห้องช่วย โต๊ะจัดเก็บเรียบร้อยระดับใช้งานจริง (`Clean Everyday Realism`) | ภาพต้นใช้เลนส์มือถือ `26mm–28mm` แสงหน้าต่างหรือไฟบ้าน ผิวจริงสะอาดตา เสียงพูดชัดระดับอัดในห้องเงียบพร้อมเสียงหยิบจับของจริง |
+| **ดี** (`Good`) | **ค่าเริ่มต้นงานทั่วไป** ครีเอเตอร์สายรีวิว วล็อก หรือคลิปสาธิตที่จัดมุมกล้องเป็น | เลนส์ `28mm–35mm` จัดฉาก 4 ชั้นชัดเจน กล้องเดินนุ่ม (`gentle handheld drift`, `slow smooth push-in`) แยกมิติตื้นกำลังดีโดยไม่ละลายหลังจนหลอกตา | แสงธรรมชาติคัดทิศทางหรือไฟซอฟต์บ็อกซ์เล็กช่วยลบเงาแข็ง ฉากคุมโทนสะอาดตา | ภาพต้นคุมแสงและองค์ประกอบดีแต่ยังเก็บเท็กซ์เจอร์ผิวจริง เสียงคมชัดเหมือนติดไมค์ปกเสื้อ (`clear dry close-mic speech`) |
+| **มืออาชีพ** (`Pro`) | **ค่าเริ่มต้นหนังสั้น ดราม่า และโฆษณาแบรนด์** | เลนส์ `35mm–50mm` ละลายหลังนุ่ม (`shallow depth of field`) ขาตั้งนิ่งกริบ ดอลลี่ หรือกิมบอล (`slow smooth dolly-in`, `smooth tracking shot`) | จัดไฟแยกตัวแบบจากฉากหลัง (`key + rim/fill light`) คุมอุณหภูมิสีและบรรยากาศเนี้ยบทุกจุด | ภาพต้นระดับสตูดิโอหรือภาพยนตร์ งานเสียง 3 ชั้นคมกริบ |
+
+### กฎกันภาพหลอกตาแบบ AI (Anti-AI Look & Continuity Guardrails) `[E]/[U]`
+
+1. **ล็อกเกรดเดียวกันตั้งแต่ภาพนิ่งถึงวิดีโอ:** ในระดับ `มือสมัครเล่น` และ `พอใช้ได้` พรอมต์ภาพตัวละครหรือภาพต้น (`Nano Banana 2`) ต้องใช้เลนส์มือถือ `24mm–28mm` ชัดลึก แสงไฟบ้านหรือแสงหน้าต่าง และผิวจริงเหมือนกัน ห้ามใช้ `50mm portrait` หรือ `neutral studio backdrop` แล้วค่อยตัดเข้าช็อตมือถือ
+2. **ห้ามจำลองความบ้าน ๆ ด้วยคำลดคุณภาพไฟล์:** ห้ามใส่คำอย่าง `low quality`, `blurry`, `out of focus`, `pixelated`, `shaky cam`, `heavy camera shake`, `bad lighting`, `messy cluttered`, `filthy` หรือ `grimy` ในส่วนบรรยายภาพ เพราะโมเดลวิดีโอจะวาดนิ้วเบี้ยวและรูปทรงสินค้าเพี้ยน ให้คุมความเรียลด้วยระยะเลนส์มือถือ `24mm–28mm` ชัดลึก แสงไฟบ้านจริง เฟรมเยื้องศูนย์เล็กน้อย และเท็กซ์เจอร์ผิวจริงแทน
+3. **ตัดคำฝั่งสตูดิโอออกเมื่อเลือก `มือสมัครเล่น` หรือ `พอใช้ได้`:** เลี่ยง `cinematic`, `studio lighting`, `three-point lighting`, `studio backdrop`, `shallow depth of field`, `creamy bokeh`, `85mm`, `dolly-in` และ `gimbal` (และเลี่ยง `50mm portrait`, `softbox lighting`, `rim light` ในระดับ `มือสมัครเล่น`)
+
+### ตัวอย่างพรอมต์ Affiliate โทน `มือสมัครเล่น` (Turn 1 ภาพตัวละคร + Turn 2 ยิงช็อตตรง) `[E]/[U]`
+
+```markdown
+**ตัวละคร 1 · Nano Banana 2 · Still · มือสมัครเล่น · 9:16**
+```text
+Candid smartphone portrait of a 28-year-old Thai woman in a soft grey cotton t-shirt sitting at a tidy wooden home desk, natural unretouched complexion with visible pores, subtle facial asymmetry, loose shoulder-length black hair with natural stray strands, slight fabric creases, shot on 26mm smartphone lens with deep focus across the room, mixed overhead LED ceiling light and side window daylight, everyday shelf and coffee mug in background.
+```
+
+ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos
+
+**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)
+```text
+Subject & Action: Attached Character 1 sitting at the wooden home desk, lifting a 14 cm matte beige insulated tumbler toward the phone lens with a casual honest smile while tapping the lid gently.
+Scene & Light: Foreground edge of lived-in wooden desk with a plain notebook; tidy everyday home desk in midground; ordinary painted wall and shelf in deep-focus background; mixed overhead LED room light and side window daylight with natural contact shadows.
+Camera: Slightly off-center eye-level 26mm smartphone handheld shot, deep focus across frame, subtle natural handheld micro-sway.
+Audio: Natural friendly 28-year-old Thai woman voice on close smartphone mic says: "แก้วใบนี้จับถนัดมือดี เก็บเย็นนานไม่มีไอน้ำเกาะโต๊ะค่ะ" SFX: light plastic lid tap on wood. Ambient: faint indoor home air and distant street hum.
+Avoid: subtitles, captions, on-screen text, watermark, logo
+```
+```
+
+## 5. โครงสร้าง Compact Format-A JSON (ใช้เมื่อผู้ใช้ขอเท่านั้น) `[E]`
 
 ใช้เมื่อผู้ใช้ต้องการ JSON หรือคุมสนามข้อมูลอย่างเป็นระบบใน `Veo 3.1 Lite` (คุมรวมไม่เกิน `720` heuristic tokens) หรือ `Omni Flash 1.2`:
 
