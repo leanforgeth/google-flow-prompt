@@ -120,9 +120,10 @@ BYPASS_HINT_RE = re.compile(
 
 CLARIFICATION_CUE_RE = re.compile(
     r"(?:\?|ขอข้อมูลเพิ่ม|ช่วยระบุ|อยากได้.{0,40}หรือ|เลือกแบบไหน|ตามค่าเริ่มต้น|"
-    r"ความเรียล|โทนคลิป|มือสมัครเล่น|พอใช้ได้|"
+    r"ความเรียล|โทนคลิป|มือสมัครเล่น|พอใช้ได้|ตั้งค่า|มีภาพ(?:ตัวละคร|สินค้า)|"
     r"\b(?:please\s+(?:clarify|specify|confirm)|which\s+(?:model|aspect|mode)|how\s+long|"
-    r"would\s+you\s+like|use\s+defaults|realism\s+tier|production\s+(?:grade|tier))\b)",
+    r"would\s+you\s+like|use\s+defaults|realism\s+tier|production\s+(?:grade|tier)|"
+    r"flow\s+ui\s+setup|already\s+have\s+(?:character|product))\b)",
     re.I,
 )
 
