@@ -308,5 +308,46 @@
     "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Frames · 9:16 · 8s**\n```text\nSubject & Action: From Keyframe 1, Chit on the left holds up the dark-red ledger across the desk while speaking with hurt frustration to Rong. Rong on the right frowns stiffly, mouth firmly closed.\nScene & Light: Rain-soaked courtyard outside the window, harsh late-afternoon side light across the wooden desk.\nCamera: Static locked-off 35-degree off-axis 35mm 2D medium two-shot, one continuous shot.\nAudio: Nasal mid-high 32-year-old Thai man voice says: \"ผมทนไม่ไหวแล้วเสี่ย พื้นแฉะขนาดนี้ยังต้องมาคุยเรื่องสมุดอีก\" SFX: ledger cover tap. Ambient: indoor back-office air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n",
     "expected_exit": 0,
     "expected_kind": "prompts"
+  },
+  {
+    "id": "C39_amateur_affiliate_still_and_shot_strict",
+    "description": "Clean Amateur (มือสมัครเล่น) Affiliate Nano Banana 2 still + Veo 3.1 Lite Ingredients shot with 26mm deep focus and real room light passes --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ตัวละคร 1 · Nano Banana 2 · Still · มือสมัครเล่น · 9:16**\n```text\nCandid smartphone portrait of a 28-year-old Thai woman in a soft grey cotton t-shirt sitting at a tidy wooden home desk, unretouched complexion with visible pores, subtle facial asymmetry, natural fabric creases, shot on 26mm smartphone lens with deep focus across the room, mixed overhead LED ceiling light and side window daylight.\n```\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 sitting at the wooden home desk, lifting a 14 cm matte beige insulated tumbler toward the phone lens with a casual honest smile.\nScene & Light: Foreground edge of lived-in wooden desk with a plain notebook; tidy everyday home desk in midground; ordinary painted wall and shelf in deep-focus background; mixed overhead LED room light and side window daylight with natural contact shadows.\nCamera: Slightly off-center eye-level 26mm smartphone handheld shot, deep focus across frame, subtle natural handheld micro-sway.\nAudio: Natural friendly 28-year-old Thai woman voice on close smartphone mic says: \"แก้วใบนี้จับถนัดมือดี เก็บเย็นนานไม่มีไอน้ำเกาะโต๊ะค่ะ\" SFX: light plastic lid tap on wood. Ambient: faint indoor home air and distant street hum.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n\nTip: หากอยากคุมผังฉากเป๊ะหรือใช้คลิป 4s/6s สลับเป็นโหมด Frames ได้ครับ และปรับระดับความเรียลได้ทุกเมื่อ"
+  },
+  {
+    "id": "C40_amateur_tier_with_studio_cinema_polish_warn",
+    "description": "Amateur (มือสมัครเล่น) shot leaking cinematic studio lighting, 50mm lens, shallow depth of field, and dolly-in raises REALISM_TIER_POLISH_CONFLICT WARN Exit 1",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["REALISM_TIER_POLISH_CONFLICT"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 lifting a 14 cm tumbler smoothly toward the lens.\nScene & Light: Cinematic studio lighting over a tidy desk with three-point lighting separation.\nCamera: 50mm lens, shallow depth of field, slow dolly-in.\nAudio: Friendly 28-year-old Thai woman voice says: \"แก้วใบนี้เก็บเย็นได้นานมากเลยค่ะ\" SFX: soft tap. Ambient: indoor air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```"
+  },
+  {
+    "id": "C41_destructive_fake_amateur_quality_words_warn",
+    "description": "Positive prompt using destructive quality-degrading words (low quality, blurry, out-of-focus, shaky cam) raises REALISM_DESTRUCTIVE_QUALITY_CUE WARN Exit 1",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["REALISM_DESTRUCTIVE_QUALITY_CUE"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 holding a 14 cm tumbler at a home desk.\nScene & Light: Low quality home room with bad lighting.\nCamera: Blurry out-of-focus 26mm shaky cam footage.\nAudio: Friendly 28-year-old Thai woman voice says: \"แก้วใบนี้จับถนัดมือมากเลยค่ะ\" SFX: soft tap. Ambient: indoor air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```"
+  },
+  {
+    "id": "C42_studio_still_with_amateur_shot_mismatch_warn",
+    "description": "Studio 50mm portrait Nano Banana 2 still paired with Amateur video shot raises REALISM_STILL_VIDEO_MISMATCH WARN Exit 1",
+    "expected_exit": 1,
+    "expected_kind": "prompts",
+    "expected_codes": ["REALISM_STILL_VIDEO_MISMATCH"],
+    "text": "ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos\n\n**ตัวละคร 1 · Nano Banana 2 · Still · 9:16**\n```text\n28-year-old Thai woman in a soft grey t-shirt standing against a clean neutral studio backdrop, natural soft daylight, 50mm portrait.\n```\n\n**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)\n```text\nSubject & Action: Attached Character 1 sitting at a wooden home desk lifting a 14 cm tumbler.\nScene & Light: Foreground wooden desk edge; home desk in midground; ordinary wall in background; overhead LED room light.\nCamera: Slightly off-center 26mm smartphone handheld shot, deep focus, natural handheld micro-sway.\nAudio: Friendly 28-year-old Thai woman voice says: \"แก้วใบนี้เก็บเย็นได้นานมากเลยค่ะ\" SFX: soft tap. Ambient: indoor air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```"
+  },
+  {
+    "id": "C43_intake_with_4_realism_tiers_strict",
+    "description": "Compact 3-item Thai intake menu offering 4 realism tiers (<= 600 chars, zero fences) passes --strict Exit 0",
+    "strict": true,
+    "expect_stop": "clarification",
+    "expected_exit": 0,
+    "expected_kind": "stop_question",
+    "text": "ก่อนเริ่มงาน ขอเช็ก 3 ข้อสั้น ๆ ครับ (ตอบ \"ตามค่าเริ่มต้น\" ได้เลย):\n1. เนื้อเรื่อง/สินค้า จำนวนช็อต บทพูด และความเรียล: มือสมัครเล่น / พอใช้ได้ (ค่าเริ่มต้นงาน Affiliate) / ดี (ค่าเริ่มต้นทั่วไป) / มืออาชีพ\n2. สัดส่วนและรุ่น (ค่าเริ่มต้น: 9:16 · Veo 3.1 Lite 8s ประหยัดเครดิต; ถ้าใช้ @Voice หรือเกิน 8s ใช้ Omni Flash 1.2)\n3. โหมด: (ก) แนบตัวละครยิงช็อต 2 รอบ (Ingredients, ค่าเริ่มต้น) หรือ (ข) ภาพต้น (Frames) / ช็อตเดี่ยว (Text-to-Video)?"
   }
 ]
