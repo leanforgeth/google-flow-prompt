@@ -1397,7 +1397,7 @@ def check_document(
                     severity="WARN",
                     category="WARN_FORMAT",
                     code="MISSING_SILENT_REMINDER",
-                    message="Missing top reminder line: 'ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos'.",
+                    message="Missing top reminder line: 'Before generating in Flow: check Settings -> disable Return silent videos' (or Thai equivalent).",
                     line=1,
                     provenance="[V]",
                 )

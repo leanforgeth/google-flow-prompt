@@ -1,62 +1,64 @@
-# ฉาก มุมกล้อง ฟิสิกส์การเคลื่อนไหว และ Compact Format-A JSON
+# Scenes, Camera, Motion Physics, Realism Tiers & Compact Format-A JSON
 
-ป้ายระดับหลักฐาน: `[V]` ยืนยันจากเอกสารทางการ · `[E]` ผลทดลองจริงบน Flow · `[U]` แนวทางเชิงวิชาชีพที่รอทดสอบเพิ่มเติม
+Provenance markers: `[V]` verified from official docs · `[E]` observed in real Flow tests · `[U]` craft heuristic pending broader testing.
 
-## 1. โครงสร้างฉาก 4 ชั้น (4-Layer Scene) `[U]`
+## 1. 4-Layer Scene Structure `[U]`
 
-เขียนรายละเอียดฉากเป็นภาษาอังกฤษกระชับเรียงจากหน้าไปหลัง:
-1. **Foreground:** วัตถุใกล้เลนส์หรือพื้นผิวขอบเฟรม (เช่น ขอบโต๊ะไม้ ไอน้ำบาง ๆ) เพื่อสร้างมิติความลึก
-2. **Midground (Subject):** ตัวละครหลัก ท่าทาง และวัตถุที่จับต้องจริง
-3. **Background:** ฉากหลังที่นิ่งและสอดคล้องกับสถานที่ ไม่ใส่ฝูงชนเคลื่อนไหวซับซ้อนเกินจำเป็น
-4. **Lighting & Atmosphere:** ทิศทางแสง อุณหภูมิสี และบรรยากาศ (เช่น `warm late-afternoon window light from camera left`, `soft rain streaks on glass`)
+Describe every scene concisely in English from front to back:
+1. **Foreground:** Near-lens surface or frame edge (e.g., wooden counter edge, faint rising steam) to establish depth.
+2. **Midground (Subject):** Primary character, action, and physical object interaction.
+3. **Background:** Stable location-consistent backdrop; avoid unnecessary dense moving crowds.
+4. **Lighting & Atmosphere:** Light direction, color temperature, and mood (e.g., `warm late-afternoon window light from camera left`, `soft rain streaks on glass`).
 
-หมายเหตุด้านอารมณ์ภาพ (`D4`): คำบรรยายบรรยากาศอย่าง `weathered`, `worn`, `dusty`, `dimly lit`, `rainy dusk`, `noir` ใช้ได้ตามปกติ ไม่ต้องปรับให้สว่างจ้าทุกแนวเรื่อง
+Mood note (`D4`): Atmospheric descriptors such as `weathered`, `worn`, `dusty`, `dimly lit`, `rainy dusk`, and `noir` are normal creative styling—do not force every genre to look bright and sterile.
 
-## 2. การเคลื่อนไหว กฎแยกโหมด `Ingredients` / `Frames` และสัดส่วนวัตถุ `[E]`
+## 2. Motion, `Ingredients` vs `Frames` Visual Rules & Object Scale `[E]`
 
-- **โหมด `Ingredients` (แนบภาพตัวละคร ไม่ใช้ภาพต้น — ค่าเริ่มต้น):** ไม่ต้องบรรยายใบหน้าหรือชุดที่อยู่ในภาพตัวละครซ้ำ (อ้างสั้น ๆ เช่น `Attached Character 1` พร้อมท่าทางและตำแหน่งยืน) **แต่ต้องเขียนฉาก 4 ชั้น (`Scene & Light`) ทิศแสง และ `Physical Scale Lock` (`cm`) ครบทุกช็อต** เพื่อกันฉากหลังและสัดส่วนวัตถุแกว่งข้ามช็อต
-- **Motion-First ในโหมด `Frames` (มีภาพต้น):** เมื่อมีภาพต้นอยู่แล้ว ให้บรรยายเฉพาะสิ่งที่จะเปลี่ยนไป (ท่าทาง การหันหน้า แสงที่ขยับ กล้อง และเสียง) หลีกเลี่ยงการบรรยายเสื้อผ้าหรือหน้าตาซ้ำยาว ๆ เพราะทำให้โมเดลวาดหน้าใหม่จนเพี้ยน
-- **Gross-Motor Action:** เลือกการเคลื่อนไหวช่วงกว้างที่เห็นชัด 1–2 จังหวะต่อช็อต (หยิบ ยก เท หัน เดินช้า ๆ) เลี่ยงงานละเอียดนิ้วมือถี่ ๆ อย่างการร้อยด้ายหรือพิมพ์เร็ว
-- **Physical Scale Lock:** ระบุขนาดวัตถุขนาดเล็กเป็นเซนติเมตรเทียบมือหรือร่างกาย (เช่น `compact 40 cm child pajama jacket`, `9 cm ceramic espresso cup`) เพื่อไม่ให้โมเดลขยายขนาดวัตถุผิดสัดส่วน
+- **`Ingredients` (attached character, no Start Frame — Default):** Do not repeat static face or outfit details already visible in the attached image (reference `Attached Character 1` plus posture and position), **but include a full 4-layer `Scene & Light`, light direction, and `Physical Scale Lock` (`cm`) on every shot** to prevent background and scale drift.
+- **`Frames` (Start Frame — Motion-First):** Describe only what changes from the Start Frame (action, head turn, lighting shift, camera move, and audio). Repeating static face/wardrobe descriptions encourages the model to redraw the face inconsistently.
+- **Gross-Motor Action:** Pick 1–2 clear, broad movements per shot (lifting, pouring, turning, walking slowly). Avoid intricate rapid finger work such as threading needles or fast typing.
+- **Physical Scale Lock:** Anchor small or compact items in centimeters against hands or body scale (e.g., `compact 40 cm child pajama jacket`, `9 cm ceramic espresso cup`) so the model does not upscale props.
 
-## 3. คู่มือเลือกมุมกล้องข้ามแนวเรื่อง `[U]`
+## 3. Cross-Genre Camera Guide `[U]`
 
-| แนวเรื่อง | ขนาดภาพ / เลนส์แนะนำ | การเคลื่อนกล้องที่นิ่ง (1 จังหวะต่อช็อต) |
+| Genre | Recommended Framing / Lens | Steady Camera Motion (1 Move per Shot) |
 |---|---|---|
-| หนังสั้น / ดราม่า | Medium close-up `50mm`, shallow depth of field | `slow subtle push-in` หรือ `static tripod` |
-| สาธิตสินค้า / ทำอาหาร | Overhead หรือ 45-degree tabletop `35mm` | `gentle handheld drift` หรือ `smooth dolly-in` |
-| ไลฟ์สไตล์ / Vlog | Eye-level medium shot `28mm–35mm` | `steady chest-height handheld` |
-| สารคดี / สถาปัตยกรรม | Wide establishing `24mm`, deep focus | `slow lateral pan left to right` |
-| แอ็กชัน / กีฬา | Low-angle medium wide `24mm–35mm` | `smooth tracking shot alongside subject` |
+| Short film / drama | Medium close-up `50mm`, shallow depth of field | `slow subtle push-in` or `static tripod` |
+| Product demo / cooking | Overhead or 45-degree tabletop `35mm` | `gentle handheld drift` or `smooth dolly-in` |
+| Lifestyle / Vlog | Eye-level medium shot `28mm–35mm` | `steady chest-height handheld` |
+| Documentary / architecture | Wide establishing `24mm`, deep focus | `slow lateral pan left to right` |
+| Action / sports | Low-angle medium wide `24mm–35mm` | `smooth tracking shot alongside subject` |
 
-## 4. ระดับเกรดงานถ่ายและความเรียล 4 ระดับ (Production & Realism Tiers) `[E]/[U]`
+## 4. Production Grade & Realism Tiers (`Amateur` / `Decent` / `Good` / `Pro`) `[E]/[U]`
 
-เลือกความเรียลให้ตรงงานเพื่อไม่ให้คลิปดูเป็นโฆษณาจัดเต็มหรือดูเป็น AI เกินจริง (โดยเฉพาะงาน Affiliate และรีวิวป้ายยาที่คนดูเชื่อถือคลิปถ่ายเองจากมือถือมากกว่า):
+Select the tier that matches the intended filming craft so Affiliate, UGC, and casual clips look genuinely human-shot instead of overly polished or AI-generated:
 
-| ระดับ | งานที่เหมาะและค่าเริ่มต้น | กล้อง เลนส์ และการขยับ | แสงและฉาก | ภาพนิ่ง (`Nano Banana 2`) ผิวคน และเสียงไมค์ |
+| Tier (EN / TH Alias) | Best Fit & Default Rule | Camera, Lens & Motion | Lighting & Scene | Still (`Nano Banana 2`), Skin & Mic Feel |
 |---|---|---|---|---|
-| **มือสมัครเล่น** (`Amateur`) | คลิปป้ายยา Affiliate เน้นเรียลสุด รีวิวจากคนใช้จริง ถ่ายสดหน้าร้าน | เลนส์มือถือมุมกว้าง `24mm–26mm` ชัดลึกทั้งภาพ เฟรมเยื้องศูนย์เล็กน้อย (`slightly off-center handheld smartphone framing`) มือขยับเบา ๆ (`natural handheld micro-sway`) | ไฟเพดานห้องหรือแสงหน้าต่างตามสภาพจริง (`overhead LED ceiling light`, `mixed bulb and window daylight`) มีเงาตกกระทบ โต๊ะหรือห้องใช้งานจริงที่มีของประจำวันวางพอดี 1–2 ชิ้น | ภาพต้นต้องใช้เลนส์มือถือ `24mm–26mm` ชัดลึกในห้องจริง ผิวจริงเห็นรูขุมขน ไรผม รอยยับเสื้อ (`visible pores, subtle facial asymmetry, natural fabric creases`) เสียงเข้าไมค์มือถือพร้อมเสียงบรรยากาศห้องจริง |
-| **พอใช้ได้** (`Decent`) | **ค่าเริ่มต้นงาน Affiliate / UGC / ขายของทั่วไป** คนขายตั้งมือถือพิงของหรือใช้ขาตั้งเล็กถ่ายเอง | เลนส์มือถือ `26mm–28mm` ตั้งนิ่งบนขาตั้งโต๊ะ มุมตรงระดับสายตาหรือก้ม 45 องศา กล้องนิ่งหรือแพนเบา ๆ | หันหน้าหาแสงหน้าต่างหรือเปิดไฟห้องช่วย โต๊ะจัดเก็บเรียบร้อยระดับใช้งานจริง (`Clean Everyday Realism`) | ภาพต้นใช้เลนส์มือถือ `26mm–28mm` แสงหน้าต่างหรือไฟบ้าน ผิวจริงสะอาดตา เสียงพูดชัดระดับอัดในห้องเงียบพร้อมเสียงหยิบจับของจริง |
-| **ดี** (`Good`) | **ค่าเริ่มต้นงานทั่วไป** ครีเอเตอร์สายรีวิว วล็อก หรือคลิปสาธิตที่จัดมุมกล้องเป็น | เลนส์ `28mm–35mm` จัดฉาก 4 ชั้นชัดเจน กล้องเดินนุ่ม (`gentle handheld drift`, `slow smooth push-in`) แยกมิติตื้นกำลังดีโดยไม่ละลายหลังจนหลอกตา | แสงธรรมชาติคัดทิศทางหรือไฟซอฟต์บ็อกซ์เล็กช่วยลบเงาแข็ง ฉากคุมโทนสะอาดตา | ภาพต้นคุมแสงและองค์ประกอบดีแต่ยังเก็บเท็กซ์เจอร์ผิวจริง เสียงคมชัดเหมือนติดไมค์ปกเสื้อ (`clear dry close-mic speech`) |
-| **มืออาชีพ** (`Pro`) | **ค่าเริ่มต้นหนังสั้น ดราม่า และโฆษณาแบรนด์** | เลนส์ `35mm–50mm` ละลายหลังนุ่ม (`shallow depth of field`) ขาตั้งนิ่งกริบ ดอลลี่ หรือกิมบอล (`slow smooth dolly-in`, `smooth tracking shot`) | จัดไฟแยกตัวแบบจากฉากหลัง (`key + rim/fill light`) คุมอุณหภูมิสีและบรรยากาศเนี้ยบทุกจุด | ภาพต้นระดับสตูดิโอหรือภาพยนตร์ งานเสียง 3 ชั้นคมกริบ |
+| **Amateur** (`มือสมัครเล่น`) | Raw Affiliate / UGC reviews, candid customer clips, street/stall demos where studio polish hurts trust | Wide `24mm–26mm` smartphone lens, deep focus across frame, `slightly off-center handheld smartphone framing`, `natural handheld micro-sway` | Available indoor/shop light (`overhead LED ceiling light`, `mixed bulb and window daylight`), natural contact shadows, lived-in tidy room/table with 1–2 everyday items | Stills must also use `24mm–26mm` smartphone deep focus in real room light; unretouched complexion (`visible pores, subtle facial asymmetry, natural fabric creases`); close smartphone mic with real room ambience |
+| **Decent** (`พอใช้ได้`) | **Default for Affiliate / UGC / product-selling briefs**; everyday seller using a desk stand or propped phone | `26mm–28mm` smartphone on desk stand or steady tabletop, straightforward eye-level or 45-degree framing, static or minimal gentle pan | Facing window daylight or simple room/ring-light fill; neat everyday Thai table/counter (`Clean Everyday Realism`) | Stills use `26mm–28mm` smartphone framing in natural window/room light; clean natural skin and fabric texture; clear indoor smartphone speech + tactile foley |
+| **Good** (`ดี`) | **Default for general clips**; skilled creator reviews, vlogs, tutorials, and demos | `28mm–35mm` lens, intentional 4-layer depth, controlled smooth motion (`gentle handheld drift`, `slow smooth push-in`), moderate natural separation without waxy AI skin | Shaped directional window light or small soft fill softening harsh shadows; tidy color-coordinated background | Balanced creator portrait preserving real skin pores and fabric weave; crisp wireless-lavalier voice (`clear dry close-mic speech`) |
+| **Pro** (`มืออาชีพ`) | **Default for short films, drama, and brand commercials** | `35mm–50mm` prime lens, `shallow depth of field`, locked tripod or precision dolly/gimbal (`slow smooth dolly-in`, `smooth tracking shot`) | Motivated `key + rim/fill light`, controlled color temperature and atmospheric depth, art-directed 4-layer set | Studio/cinema-grade stills and polished 3-stem sound design |
 
-### กฎกันภาพหลอกตาแบบ AI (Anti-AI Look & Continuity Guardrails) `[E]/[U]`
+### Anti-AI Look & Continuity Guardrails `[E]/[U]`
 
-1. **ล็อกเกรดเดียวกันตั้งแต่ภาพนิ่งถึงวิดีโอ:** ในระดับ `มือสมัครเล่น` และ `พอใช้ได้` พรอมต์ภาพตัวละครหรือภาพต้น (`Nano Banana 2`) ต้องใช้เลนส์มือถือ `24mm–28mm` ชัดลึก แสงไฟบ้านหรือแสงหน้าต่าง และผิวจริงเหมือนกัน ห้ามใช้ `50mm portrait` หรือ `neutral studio backdrop` แล้วค่อยตัดเข้าช็อตมือถือ
-2. **ห้ามจำลองความบ้าน ๆ ด้วยคำลดคุณภาพไฟล์:** ห้ามใส่คำอย่าง `low quality`, `blurry`, `out of focus`, `pixelated`, `shaky cam`, `heavy camera shake`, `bad lighting`, `messy cluttered`, `filthy` หรือ `grimy` ในส่วนบรรยายภาพ เพราะโมเดลวิดีโอจะวาดนิ้วเบี้ยวและรูปทรงสินค้าเพี้ยน ให้คุมความเรียลด้วยระยะเลนส์มือถือ `24mm–28mm` ชัดลึก แสงไฟบ้านจริง เฟรมเยื้องศูนย์เล็กน้อย และเท็กซ์เจอร์ผิวจริงแทน
-3. **ตัดคำฝั่งสตูดิโอออกเมื่อเลือก `มือสมัครเล่น` หรือ `พอใช้ได้`:** เลี่ยง `cinematic`, `studio lighting`, `three-point lighting`, `studio backdrop`, `shallow depth of field`, `creamy bokeh`, `85mm`, `dolly-in` และ `gimbal` (และเลี่ยง `50mm portrait`, `softbox lighting`, `rim light` ในระดับ `มือสมัครเล่น`)
+1. **Lock one tier across stills and video:** For `Amateur` (`มือสมัครเล่น`) and `Decent` (`พอใช้ได้`), the Turn 1 `Nano Banana 2` character portrait or `Frames` Start Frame must also use `24mm–28mm` smartphone deep focus, real room/window light, and natural skin texture—never `50mm portrait` or `neutral studio backdrop`.
+2. **Never use destructive quality words to fake casual filming:** Never write `low quality`, `blurry`, `out of focus`, `pixelated`, `shaky cam`, `heavy camera shake`, `bad lighting`, `messy cluttered`, `filthy`, or `grimy` in positive prompt text; video models respond by warping fingers and product geometry. Achieve authentic casual realism through `24mm–28mm` deep focus, real room light, slight off-center framing, and natural skin/fabric texture.
+3. **Strip studio/cinema polish cues in `Amateur` and `Decent`:** Omit `cinematic`, `studio lighting`, `three-point lighting`, `studio backdrop`, `shallow depth of field`, `creamy bokeh`, `85mm`, `dolly-in`, and `gimbal` (and omit `50mm portrait`, `softbox lighting`, and `rim light` in `Amateur`).
 
-### ตัวอย่างพรอมต์ Affiliate โทน `มือสมัครเล่น` (Turn 1 ภาพตัวละคร + Turn 2 ยิงช็อตตรง) `[E]/[U]`
+### Example: `Amateur` (`มือสมัครเล่น`) Affiliate Prompt Pair (Turn 1 Still + Turn 2 Shot) `[E]/[U]`
+
+*(Thai replies may use Thai headers such as `**ตัวละคร 1 · Nano Banana 2 · Still · มือสมัครเล่น · 9:16**` and `**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)`.)*
 
 ```markdown
-**ตัวละคร 1 · Nano Banana 2 · Still · มือสมัครเล่น · 9:16**
+**Character 1 · Nano Banana 2 · Still · Amateur · 9:16**
 ```text
 Candid smartphone portrait of a 28-year-old Thai woman in a soft grey cotton t-shirt sitting at a tidy wooden home desk, natural unretouched complexion with visible pores, subtle facial asymmetry, loose shoulder-length black hair with natural stray strands, slight fabric creases, shot on 26mm smartphone lens with deep focus across the room, mixed overhead LED ceiling light and side window daylight, everyday shelf and coffee mug in background.
 ```
 
-ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos
+Before generating in Flow: check Settings -> disable Return silent videos
 
-**ช็อต 1 · Veo 3.1 Lite · Ingredients · มือสมัครเล่น · 9:16 · 8s** (แนบ: ตัวละคร 1)
+**Shot 1 · Veo 3.1 Lite · Ingredients · Amateur · 9:16 · 8s** (Attach: Character 1)
 ```text
 Subject & Action: Attached Character 1 sitting at the wooden home desk, lifting a 14 cm matte beige insulated tumbler toward the phone lens with a casual honest smile while tapping the lid gently.
 Scene & Light: Foreground edge of lived-in wooden desk with a plain notebook; tidy everyday home desk in midground; ordinary painted wall and shelf in deep-focus background; mixed overhead LED room light and side window daylight with natural contact shadows.
@@ -66,17 +68,16 @@ Avoid: subtitles, captions, on-screen text, watermark, logo
 ```
 ```
 
-## 5. โครงสร้าง Compact Format-A JSON (ใช้เมื่อผู้ใช้ขอเท่านั้น) `[E]`
+## 5. Compact Format-A JSON (Opt-In Only) `[E]`
 
-ใช้เมื่อผู้ใช้ต้องการ JSON หรือคุมสนามข้อมูลอย่างเป็นระบบใน `Veo 3.1 Lite` (คุมรวมไม่เกิน `720` heuristic tokens) หรือ `Omni Flash 1.2`:
+Use only when the user explicitly requests JSON (keep `Veo 3.1 Lite` blocks `<= 720` heuristic tokens):
+- Place `"audio"` within the **first 3 top-level keys** (`key index <= 2`, line 4 or earlier in standard JSON) so audio cues are parsed before long visual details `[E]`.
+- Never use risky keys that confuse Veo audio parsing: `"ambientAudio"`, `"ambientSound"`, `"soundEffects"`, `"voiceover"`, `"roomTone"`, `"silence"`, `"negativePrompt"` `[E]`.
+- Separate negative keys by model:
+  - **Veo 3.1 Lite:** `"avoid"` with `<= 5` comma-separated bare nouns and zero negation words (`no`, `not`, `don't`, `without`).
+  - **Omni Flash 1.2:** `"constraints"` written as natural sentences (`"In a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark."`).
 
-- วางคีย์ `"audio"` ไว้ใน **3 คีย์ระดับบนสุดแรก** (`key index <= 2`, ไม่เกินบรรทัดที่ 4 ใน JSON มาตรฐาน) เพื่อให้โมเดลอ่านสัญญาณเสียงก่อนรายละเอียดอื่น `[E]`
-- ห้ามใช้คีย์ที่มักทำให้เสียงหลุดหรือสับสนบน Veo เช่น `"ambientAudio"`, `"ambientSound"`, `"soundEffects"`, `"voiceover"`, `"roomTone"`, `"silence"`, `"negativePrompt"` `[E]`
-- แยกคีย์ negative ตามรุ่นโมเดลอย่างชัดเจน:
-  - **Veo 3.1 Lite:** ใช้คีย์ `"avoid"` ใส่คำนามเดี่ยวคั่นด้วยจุลภาคไม่เกิน 5 รายการ และห้ามใส่คำปฏิเสธ (`no`, `not`, `don't`, `without`)
-  - **Omni Flash 1.2:** ใช้คีย์ `"constraints"` เขียนประโยคธรรมชาติ (`"In a single continuous shot, no scene cuts. No subtitles, no captions, no on-screen text, no watermark."`)
-
-### ตัวอย่าง Compact Format-A JSON สำหรับ Veo 3.1 Lite (`<= 720` tokens)
+### Example: Compact Format-A JSON for Veo 3.1 Lite (`<= 720` Tokens)
 
 ```json
 {
@@ -89,7 +90,7 @@ Avoid: subtitles, captions, on-screen text, watermark, logo
 }
 ```
 
-### ตัวอย่าง Compact Format-A JSON สำหรับ Omni Flash 1.2
+### Example: Compact Format-A JSON for Omni Flash 1.2
 
 ```json
 {

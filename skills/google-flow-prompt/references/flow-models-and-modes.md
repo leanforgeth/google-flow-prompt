@@ -1,56 +1,56 @@
-# รุ่นโมเดลและโหมดการทำงานของ Google Flow
+# Google Flow Models and Workflow Modes
 
-ป้ายระดับหลักฐาน: `[V]` ยืนยันจากเอกสารทางการของ Google (`support.google.com/flow`, Vertex AI, Gemini API) · `[E]` ผลทดลองจริงบน Flow · `[U]` ข้อสังเกตหรือแนวทางที่ยังรอทดสอบเพิ่ม
+Provenance markers: `[V]` verified from official Google documentation (`support.google.com/flow`, Vertex AI, Gemini API) · `[E]` observed in real Flow tests · `[U]` working heuristic pending broader testing.
 
-## 1. ตารางรุ่นโมเดลบน Google Flow (ณ ธันวาคม 2026)
+## 1. Google Flow Model Matrix (December 2026)
 
-| รุ่นโมเดล | ประเภท | ความยาว / อัตราส่วน `[V]` | เครดิตและข้อสังเกต `[V]` |
+| Model | Type | Duration / Aspect Ratio `[V]` | Credits & Key Notes `[V]` |
 |---|---|---|---|
-| **Veo 3.1 Lite** | วิดีโอหลัก (ค่าเริ่มต้น — ประหยัดเครดิต) | `Text-to-Video` / `Frames`: `4s`, `6s`, `8s` · `Ingredients`: **`8s` เท่านั้น** (`16:9` / `9:16`) | ใช้เครดิตต่ำกว่า Omni เหมาะเป็นค่าเริ่มต้นสำหรับคลิปสั้นและงานหลายช็อตแนบตัวละคร คุม token `<= 720` (เพดานแข็ง `1,024`) ไม่มี `@Voice` และ `Extend` |
-| **Omni Flash 1.2** (`gemini-omni-1.2-flash`) | วิดีโอขั้นสูง (ล็อกเสียง / ต่อคลิปยาว) | `3–15s` ปรับอิสระ (`3–10s` เมื่อไม่มีแพ็กเกจแบบเสียเงิน), `16:9` / `9:16` | รองรับ `Text-to-Video`, `Frames`, `Ingredients`, `Extend` (`<= 10s`, ต้อง Plus/Pro/Ultra), `V2V` และ `@Voice`; context สูงสุด `131,072` tokens |
-| **Nano Banana 2** | ภาพนิ่ง (ค่าเริ่มต้น) | ภาพนิ่ง `16:9` / `9:16` / `1:1` | ใช้สร้างภาพตัวละครอ้างอิง (`Ingredients`) และภาพต้นทางเลือก (`Frames`) |
-| **Nano Banana Pro** | ภาพนิ่ง (กำลังปิดตัว) | — | **กำหนดปิดให้บริการ `2026-12-22` `[V]`** ห้ามแนะนำเป็นค่าเริ่มต้น |
+| **Veo 3.1 Lite** | Primary video (default — lower credit cost) | `Text-to-Video` / `Frames`: `4s`, `6s`, `8s` · `Ingredients`: **`8s` only** (`16:9` / `9:16`) | Lower credit cost than Omni; best default for short clips and multi-shot character workflows. Keep prompts `<= 720` heuristic tokens (`1,024` hard cap); no `@Voice` or `Extend`. |
+| **Omni Flash 1.2** (`gemini-omni-1.2-flash`) | Advanced video (voice lock / long extension) | `3–15s` flexible (`3–10s` on free tier), `16:9` / `9:16` | Supports `Text-to-Video`, `Frames`, `Ingredients`, `Extend` (`<= 10s`, Plus/Pro/Ultra), `V2V`, and `@Voice`; `131,072`-token context window. |
+| **Nano Banana 2** | Still image (default) | Still `16:9` / `9:16` / `1:1` | Generates character reference portraits (`Ingredients`) and optional Start Frames (`Frames`). |
+| **Nano Banana Pro** | Still image (sunsetting) | — | **Scheduled sunset `2026-12-22` `[V]`.** Never recommend as default. |
 
-## 2. โหมดการทำงานและสิทธิ์การใช้ฟีเจอร์ `[V]`
+## 2. Modes and Feature Eligibility `[V]`
 
-| โหมด / ฟีเจอร์ | รุ่นที่รองรับ | ข้อกำหนดสำคัญ |
+| Mode / Feature | Supported Models | Requirements & Constraints |
 |---|---|---|
-| **Ingredients** (ค่าเริ่มต้นของสกิล) | Veo 3.1 Lite (`8s` เท่านั้น), Omni Flash 1.2 (`3–15s`) | แนบภาพตัวละครหรือวัตถุอ้างอิงแล้วยิงช็อตตรงได้โดยไม่ต้องสร้างภาพต้นทุกช็อต; ต้องล็อกฉาก 4 ชั้นและสเกล `cm` ในพรอมต์ทุกช็อต |
-| **Frames** (Start / End Frame) | Veo 3.1 Lite (`4s`/`6s`/`8s`), Omni Flash 1.2 (`3–15s`) | ใช้ภาพจาก `Nano Banana 2` หรือเฟรมสุดท้ายของช็อตก่อนเป็นภาพต้น; พรอมต์เขียนแบบ Motion-First เหมาะกับงานคุมฉากและสัดส่วนเป๊ะ |
-| **Text-to-Video** | Veo 3.1 Lite (`4s`/`6s`/`8s`), Omni Flash 1.2 (`3–15s`) | ใช้กับช็อตเดี่ยวทันใจหรือฉากที่ไม่มีตัวละครประจำ |
-| **`@Voice`** | **Omni Flash 1.2 + โหมด Ingredients เท่านั้น** | ล็อกเสียงพูดของตัวละครด้วย voice asset; **ใช้ไม่ได้บน Veo 3.1 Lite และใช้ไม่ได้ในโหมด `Frames`, `Text-to-Video`, `Extend`, `V2V`** |
-| **Extend** | **Omni Flash 1.2** (Plus/Pro/Ultra) | ต่อคลิปเดิมได้สูงสุด **`10s` ต่อครั้ง** และ **ไทม์ไลน์จะรีเซ็ตกลับเป็น `0s` ในพรอมต์ส่วนขยายเสมอ** (ห้ามเขียน `00:08-00:16`) |
-| **V2V (Video-to-Video)** | **Omni Flash 1.2** | ปรับสไตล์ มุม หรือรายละเอียดจากวิดีโอตั้งต้นโดยคงโครงเคลื่อนไหว |
+| **Ingredients** (skill default) | Veo 3.1 Lite (`8s` only), Omni Flash 1.2 (`3–15s`) | Attach character or object reference images and shoot direct video without generating a Start Frame per shot. Lock a full 4-layer `Scene & Light` and `cm` `Physical Scale Lock` in every shot. |
+| **Frames** (Start / End Frame) | Veo 3.1 Lite (`4s`/`6s`/`8s`), Omni Flash 1.2 (`3–15s`) | Feed a `Nano Banana 2` still or the previous clip's last frame as Start Frame. Write prompts Motion-First; best for strict room layout and object-scale lock. |
+| **Text-to-Video** | Veo 3.1 Lite (`4s`/`6s`/`8s`), Omni Flash 1.2 (`3–15s`) | Best for quick standalone shots or scenes without a recurring cast. |
+| **`@Voice`** | **Omni Flash 1.2 + Ingredients only** | Locks a character's voice via a voice asset. **Unsupported on Veo 3.1 Lite and unsupported in `Frames`, `Text-to-Video`, `Extend`, or `V2V`.** |
+| **Extend** | **Omni Flash 1.2** (Plus/Pro/Ultra) | Extends a clip up to **`10s` per step**. **The timeline always resets to `0s` in the extension prompt** (never write `00:08-00:16`). |
+| **V2V (Video-to-Video)** | **Omni Flash 1.2** | Restyles camera, look, or detail from a source clip while preserving motion structure. |
 
-## 3. สิ่งที่ไม่มีจริงบนหน้าเว็บ Google Flow `[V]`
+## 3. Non-Existent Google Flow Web UI Names `[V]`
 
-ห้ามใส่ชื่อรุ่นหรือปุ่มต่อไปนี้ลงในพรอมต์หรือวิธีใช้งาน เพราะไม่มีอยู่บนหน้าเว็บ Flow ณ ธันวาคม 2026:
-- `Veo 3.1 Fast` (ในหน้าเว็บ Flow ปัจจุบันใช้ `Veo 3.1 Lite` หรือ `Omni Flash 1.2`)
-- `Jump to` (เครื่องมือสลับซีนแบบเดิมไม่มีในโหมดมาตรฐาน)
-- `Enhance Prompt` (ไม่มีปุ่มกดขยายพรอมต์อัตโนมัติใน Flow UI)
-- `Frame-to-Video` แบบอ้างเป็นชื่อโหมดเฉพาะ (บนหน้าเว็บใช้ชื่อ `Frames`)
+Never emit these deprecated or phantom UI names in prompts or instructions (not present in the Dec 2026 Flow web UI):
+- `Veo 3.1 Fast` (Flow web UI exposes `Veo 3.1 Lite` or `Omni Flash 1.2`)
+- `Jump to` (legacy scene-switch control is absent from standard Flow modes)
+- `Enhance Prompt` (no auto-expand prompt toggle exists in the Flow UI)
+- `Frame-to-Video` as a literal UI mode label (Flow web UI labels this mode `Frames`)
 
-## 4. ลำดับงานหลายช็อต คำถามคัดกรอง และ Tips ท้ายคำตอบ
+## 4. Multi-Shot Workflows, Compact Intake & Bottom Tips
 
-### 4.1 ค่าเริ่มต้น: โหมดแนบตัวละคร 2 รอบ (`Character Ingredients -> Direct Shots`, ไม่ใช้ภาพต้น) `[V]/[U]`
+### 4.1 Default: 2-Turn Character `Ingredients` -> Direct Shots (No Start Frames) `[V]/[U]`
 
-1. **รอบที่ 1 (วางเรื่อง + สร้างตัวละคร):** สรุปโครงเรื่อง แนะนำจำนวนตัวละครเท่าที่จำเป็น (เช่น `1–2` คน) แล้วส่งบล็อกพรอมต์ **Nano Banana 2** สร้างภาพตัวละครในอัตราส่วนและระดับความเรียลเดียวกับวิดีโอ (`มือสมัครเล่น` / `พอใช้ได้` / `ดี` / `มืออาชีพ`, `9:16` หรือ `16:9`) ให้ผู้ใช้เจนและเลือกภาพตัวละครก่อน
-2. **รอบที่ 2 (ยิงช็อตวิดีโอตรง):** เมื่อผู้ใช้ยืนยันภาพตัวละครแล้ว ส่งชุดพรอมต์ช็อตโหมด **`Ingredients`** (ค่าเริ่มต้น **`Veo 3.1 Lite · Ingredients · 8s`** หรือสลับเป็น **`Omni Flash 1.2 · Ingredients`** เมื่อต้องการ `@Voice` / ความยาวอื่น) โดยคุมระดับความเรียลเดียวกับภาพตัวละครและระบุว่าแต่ละช็อตต้องแนบภาพตัวละครใด
-3. ก่อนกดสร้างวิดีโอทุกครั้ง ตรวจ **Settings -> ปิด `Return silent videos`** เพื่อให้ได้เสียงครบ
+1. **Turn 1 (Story + Cast):** Outline the story beats, recommend the minimal cast (`1–2` characters), and emit **Nano Banana 2** character reference prompt(s) in the exact video aspect ratio (`9:16` or `16:9`) and realism tier (`Amateur` / `มือสมัครเล่น`, `Decent` / `พอใช้ได้`, `Good` / `ดี`, `Pro` / `มืออาชีพ`) so the user can generate and pick character assets first.
+2. **Turn 2 (Direct Video Shots):** Once the user confirms the character image(s), emit **`Ingredients`** shot prompts (default **`Veo 3.1 Lite · Ingredients · 8s`**, or **`Omni Flash 1.2 · Ingredients`** when `@Voice` or `3–15s` duration is needed) locked to the same realism tier and naming which character `Ingredient` to attach per shot.
+3. Remind the user before generating audio video clips: **Settings -> disable `Return silent videos`** (Thai replies: `ก่อนกดสร้างบน Flow: ตรวจ Settings -> ปิด Return silent videos`).
 
-### 4.2 ทางเลือกคุมฉากและสัดส่วนเป๊ะ: โหมดภาพต้น (`Frames`) `[E]`
+### 4.2 Alternative for Strict Scene & Scale Continuity: Start-Frame `Frames` `[E]`
 
-1. ใช้เมื่อต้องคุมผังห้อง ทิศแสง สัดส่วนวัตถุชิ้นเล็ก ท่าทางต่อเนื่องเฟรมชนเฟรม หรือใช้คลิปสั้น `4s`/`6s` บน **Veo 3.1 Lite**
-2. สร้างภาพต้นช็อต 1 ด้วย **Nano Banana 2** ในอัตราส่วนเดียวกับวิดีโอ แล้วรันวิดีโอโหมด **`Frames`** แบบ Motion-First
-3. ช็อตถัดไปดึงเฟรมสุดท้ายของช็อตก่อนเข้าโหมด **`Frames`** หรือใช้ **`Extend`** (`Omni Flash 1.2`, `<= 10s`, เริ่มนับเวลาที่ `0s`)
+1. Use `Frames` when strict room geometry, lighting direction, tiny-prop proportions, frame-to-frame motion continuity, or `4s`/`6s` clips on **Veo 3.1 Lite** are required.
+2. Generate Shot 1's Start Frame with **Nano Banana 2** in the video's aspect ratio and realism tier, then prompt the video shot in **`Frames`** using Motion-First phrasing.
+3. Chain subsequent shots from the previous clip's last frame in **`Frames`**, or use **`Extend`** (`Omni Flash 1.2`, `<= 10s`, timeline starting at `0s`).
 
-### 4.3 รูปแบบคำถามคัดกรองสั้น (1-Round Intake `<= 600` ตัวอักษร) และ Tips ท้ายผลลัพธ์
+### 4.3 Compact 1-Round Intake (`<= 600` Chars) & Bottom `Tip:` Templates
 
-- **กติการอบคัดกรอง:** ถามรอบเดียวไม่เกิน `3` ข้อ ไม่มี code fence และไม่มีคำสั่งพรอมต์ดิบ (เช่น `Subject & Action:`) ยาวรวมไม่เกิน `600` ตัวอักษร ตัวอย่าง:
-  > ก่อนเริ่มงาน ขอเช็ก 3 ข้อสั้น ๆ ครับ (ตอบ "ตามค่าเริ่มต้น" ได้เลย):
-  > 1. เนื้อเรื่อง/สินค้า จำนวนช็อต บทพูด และความเรียล: มือสมัครเล่น / พอใช้ได้ (ค่าเริ่มต้นงาน Affiliate) / ดี (ค่าเริ่มต้นทั่วไป) / มืออาชีพ
-  > 2. สัดส่วนและรุ่น (ค่าเริ่มต้น: `9:16` · `Veo 3.1 Lite` `8s` ประหยัดเครดิต; ถ้าใช้ `@Voice` หรือเกิน `8s` ใช้ `Omni Flash 1.2`)
-  > 3. โหมด: (ก) แนบตัวละครยิงช็อต 2 รอบ (`Ingredients`, ค่าเริ่มต้น) หรือ (ข) ภาพต้น (`Frames`) / ช็อตเดี่ยว (`Text-to-Video`)?
-- **Tips ท้ายผลลัพธ์ (วางไว้นอก code fence ท้ายคำตอบทุกครั้ง):**
-  - เมื่อส่งงานโหมด `Ingredients` บน `Veo 3.1 Lite`: `Tip: หากต้องการคุมผังฉาก/ขนาดวัตถุเป๊ะหรือใช้คลิป 4s/6s สลับเป็นโหมดภาพต้น (Frames) ได้ครับ หากต้องการ @Voice / Extend / คลิป 3–15s ใช้ Omni Flash 1.2 และสั่งปรับความเรียล (มือสมัครเล่น / พอใช้ได้ / ดี / มืออาชีพ) ได้ทุกเมื่อ`
-  - เมื่อส่งงานโหมด `Frames` หรือ `Text-to-Video`: `Tip: หากอยากข้ามขั้นตอนสร้างภาพต้นทุกช็อตและสลับมุมกล้องอิสระ สลับเป็นโหมดแนบตัวละคร 2 รอบ (Ingredients) หรือสั่งปรับระดับความเรียล (มือสมัครเล่น / พอใช้ได้ / ดี / มืออาชีพ) ได้ครับ`
+- **Intake rules:** Ask at most one round with `<= 3` numbered items, zero code fences, zero raw prompt labels (`Subject & Action:`), and `<= 600` chars total. Match the user's language (English `"use defaults"` or Thai `"ตามค่าเริ่มต้น"` with headers like `**ตัวละคร 1 · ...**` and `**ช็อต 1 · ...**`):
+  > Quick 3-point check before writing prompts (reply "use defaults" to proceed):
+  > 1. Story/product, shot count, dialogue, and realism tier: Amateur / Decent (Affiliate/UGC default) / Good (general default) / Pro (film/ad)
+  > 2. Aspect ratio & model (default: `9:16` · `Veo 3.1 Lite` `8s` for lower credits; switch to `Omni Flash 1.2` for `@Voice` or `>8s`)
+  > 3. Mode: (a) 2-turn Character `Ingredients` -> Direct Shots (default), or (b) Start-Frame `Frames` / standalone `Text-to-Video`?
+- **Mandatory bottom `Tip:` (placed outside code fences after the last block):**
+  - From `Veo 3.1 Lite · Ingredients`: `Tip: Need tighter room/scale lock or 4s/6s clips? Switch to Start-Frame (Frames). Need @Voice, Extend, or 3–15s clips? Switch to Omni Flash 1.2. You can also shift realism tier (Amateur / Decent / Good / Pro) anytime.`
+  - From `Frames` or `Text-to-Video`: `Tip: Want to skip generating Start Frames per shot and switch camera angles freely? Try 2-turn Character Ingredients, or ask to shift realism tier (Amateur / Decent / Good / Pro).`
