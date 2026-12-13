@@ -358,5 +358,22 @@
     "expected_exit": 0,
     "expected_kind": "stop_question",
     "text": "Quick 3-point check before writing prompts (reply \"use defaults\" to proceed):\n1. Story/product, shot count, dialogue, and realism tier: Amateur / Decent (Affiliate/UGC default) / Good (general default) / Pro (film/ad)\n2. Aspect ratio & model (default: 9:16 · Veo 3.1 Lite 8s for lower credits; switch to Omni Flash 1.2 for @Voice or >8s)\n3. Mode: (a) 2-turn Character Ingredients -> Direct Shots (default), or (b) Start-Frame Frames / standalone Text-to-Video?"
+  },
+  {
+    "id": "C45_thai_setup_intake_with_assets_and_flow_guide_strict",
+    "description": "Compact 3-item Thai setup intake checking realism tiers, existing photos, and optional Flow UI guide (<= 600 chars, zero fences) passes --strict Exit 0",
+    "strict": true,
+    "expect_stop": "clarification",
+    "expected_exit": 0,
+    "expected_kind": "stop_question",
+    "text": "ก่อนเริ่มงาน ขอเช็กตั้งค่า 3 ข้อสั้น ๆ ครับ (ตอบ \"ตามค่าเริ่มต้น\" ได้เลย):\n1. เนื้อเรื่อง/สินค้า จำนวนช็อต บทพูด และความเรียล: มือสมัครเล่น / พอใช้ได้ (ค่าเริ่มต้นงาน Affiliate) / ดี (ค่าเริ่มต้นทั่วไป) / มืออาชีพ\n2. สัดส่วนและรุ่น (ค่าเริ่มต้น: 9:16 · Veo 3.1 Lite 8s; ถ้าใช้ @Voice หรือเกิน 8s ใช้ Omni Flash 1.2)\n3. โหมดและภาพที่มี: (ก) แนบตัวละคร 2 รอบ (Ingredients, ค่าเริ่มต้น) หรือ (ข) ภาพต้น (Frames) / Text-to-Video? (ถ้ามีภาพตัวละคร/สินค้าแล้ว หรืออยากได้วิธีตั้งค่าหน้าเว็บ Flow แจ้งได้เลย)"
+  },
+  {
+    "id": "C46_flow_ui_setup_checklist_plus_ingredients_shot_strict",
+    "description": "Prompt output with 4-step Flow UI setup checklist outside fences + Decent Ingredients shot using existing product photo passes --strict Exit 0",
+    "strict": true,
+    "expected_exit": 0,
+    "expected_kind": "prompts",
+    "text": "Quick Flow UI setup:\n1. Open labs.google/fx/tools/flow, create a project, and pick 9:16.\n2. Open Settings -> disable Return silent videos and select Veo 3.1 Lite.\n3. Upload your existing product photo to Ingredients.\n4. Paste Shot 1 below and generate.\n\nBefore generating in Flow: check Settings -> disable Return silent videos\n\n**Shot 1 · Veo 3.1 Lite · Ingredients · Decent · 9:16 · 8s** (Attach: Existing Product Photo)\n```text\nSubject & Action: 28-year-old Thai presenter seated at a clean home desk lifting the attached 14 cm matte beige tumbler smoothly toward the phone camera with a warm casual smile.\nScene & Light: Foreground edge of tidy wooden desk; neat everyday workspace in midground; clean painted wall and orderly shelf in background; natural side window daylight with soft room lamp fill.\nCamera: Eye-level 28mm smartphone shot on a steady desk stand, natural depth across the frame, static hold.\nAudio: Clear friendly 28-year-old Thai woman voice says: \"แก้วใบนี้จับถนัดมือดี เก็บเย็นนานไม่มีไอน้ำเกาะโต๊ะค่ะ\" SFX: light lid tap on wood. Ambient: soft home morning air.\nAvoid: subtitles, captions, on-screen text, watermark, logo\n```\n\nTip: Need tighter room/scale lock or 4s/6s clips? Switch to Frames. Want rawer handheld UGC? Shift tier to Amateur."
   }
 ]

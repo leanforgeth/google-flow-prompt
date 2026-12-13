@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — 2026-12-13
+- Upgraded the 1-round setup intake and workflow guidance across `SKILL.md`, `references/flow-models-and-modes.md`, and `agents/openai.yaml` to check whether character/product photos already exist (auto-skipping Turn 1 still generation) and offer a 4-step first-time Google Flow Web UI setup checklist.
+- Added complete bilingual **Quick Setup & Usage Guide** sections (Google Flow Web UI setup, guided vs one-shot skill invocation examples, 2-turn paste workflow, and 4-tier realism comparison table) to `README.md` and `README.th.md`.
+- Extended `CLARIFICATION_CUE_RE` in `check_flow_prompt.py`, added fixtures `C45`–`C46` (`46` total fixtures), and bumped synchronized package and plugin manifests to `1.2.2`.
+
 ## 1.2.1 — 2026-12-13
 - Translated all four skill reference files (`references/flow-models-and-modes.md`, `references/genres-camera-and-json.md`, `references/dialogue-and-audio.md`, `references/policy-and-troubleshooting.md`) into concise English to cut context-token overhead and unify global skill readability while preserving all `[V]`/`[E]`/`[U]` provenance tags, Thai spoken-dialogue rules (`ๆ`, digits, `เอ็ด`), Thai policy/lure/coercion trigger terms, bilingual tier/header aliases, and `README.th.md`.
 - Added fixture `C44` for the English 4-tier 1-round intake prompt, updated the `MISSING_SILENT_REMINDER` warning message in `check_flow_prompt.py`, and bumped synchronized package and plugin manifests to `1.2.1`.
